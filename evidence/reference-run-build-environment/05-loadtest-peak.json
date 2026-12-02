@@ -1,0 +1,2573 @@
+{
+  "profile": "peak",
+  "users": 40,
+  "thinkMs": 50,
+  "writeRatio": 0.25,
+  "seconds": 8,
+  "baseUrl": "http://127.0.0.1:39383",
+  "startedAt": "2026-11-29T15:18:29.824Z",
+  "node": "v22.23.5",
+  "requests": 7175,
+  "throughputRps": 896.9,
+  "latencyMs": {
+    "p50": 23,
+    "p95": 75.1,
+    "p99": 106,
+    "max": 347.8
+  },
+  "statusCounts": {
+    "200": 6653,
+    "201": 504,
+    "409": 18
+  },
+  "networkErrors": 0,
+  "serverErrorRate": 0,
+  "byOperation": {
+    "POST /api/auth/login": {
+      "count": 2,
+      "p50": 56.1,
+      "p95": 56.1
+    },
+    "GET /api/slots": {
+      "count": 2049,
+      "p50": 23.2,
+      "p95": 74.6
+    },
+    "GET /api/announcements": {
+      "count": 2049,
+      "p50": 23.2,
+      "p95": 76.4
+    },
+    "GET /api/notifications": {
+      "count": 2049,
+      "p50": 20.4,
+      "p95": 68.8
+    },
+    "POST /api/announcements": {
+      "count": 522,
+      "p50": 27.4,
+      "p95": 82.8
+    },
+    "POST /api/announcements/ann_b5af26ba306ca1d4/cancel": {
+      "count": 1,
+      "p50": 17.4,
+      "p95": 17.4
+    },
+    "POST /api/announcements/ann_af1a109753561542/cancel": {
+      "count": 1,
+      "p50": 18,
+      "p95": 18
+    },
+    "POST /api/announcements/ann_33e0ed09cdc2fe8b/cancel": {
+      "count": 1,
+      "p50": 15.2,
+      "p95": 15.2
+    },
+    "POST /api/announcements/ann_d9e1e6c4a7cc0f00/cancel": {
+      "count": 1,
+      "p50": 12.2,
+      "p95": 12.2
+    },
+    "POST /api/announcements/ann_605bc20613098c2f/cancel": {
+      "count": 1,
+      "p50": 12.6,
+      "p95": 12.6
+    },
+    "POST /api/announcements/ann_aedf5291ec457e3e/cancel": {
+      "count": 1,
+      "p50": 19.3,
+      "p95": 19.3
+    },
+    "POST /api/announcements/ann_2c7c2749f302c86f/cancel": {
+      "count": 1,
+      "p50": 20.4,
+      "p95": 20.4
+    },
+    "POST /api/announcements/ann_6174aee36bd62422/cancel": {
+      "count": 1,
+      "p50": 20.4,
+      "p95": 20.4
+    },
+    "POST /api/announcements/ann_5afbffee41112de5/cancel": {
+      "count": 1,
+      "p50": 20.6,
+      "p95": 20.6
+    },
+    "POST /api/announcements/ann_9c3d10527c340f13/cancel": {
+      "count": 1,
+      "p50": 19.5,
+      "p95": 19.5
+    },
+    "POST /api/announcements/ann_c9900d863f0f59a4/cancel": {
+      "count": 1,
+      "p50": 15.5,
+      "p95": 15.5
+    },
+    "POST /api/announcements/ann_9d1063ef466a4f2d/cancel": {
+      "count": 1,
+      "p50": 20.7,
+      "p95": 20.7
+    },
+    "POST /api/announcements/ann_2600c5b0749ce35b/cancel": {
+      "count": 1,
+      "p50": 13.9,
+      "p95": 13.9
+    },
+    "POST /api/announcements/ann_363f433b3c8dcdae/cancel": {
+      "count": 1,
+      "p50": 14.7,
+      "p95": 14.7
+    },
+    "POST /api/announcements/ann_4d4df980202c2da5/cancel": {
+      "count": 1,
+      "p50": 14.2,
+      "p95": 14.2
+    },
+    "POST /api/announcements/ann_d82294f97f373287/cancel": {
+      "count": 1,
+      "p50": 12.7,
+      "p95": 12.7
+    },
+    "POST /api/announcements/ann_9fcda50dd4848b06/cancel": {
+      "count": 1,
+      "p50": 10.8,
+      "p95": 10.8
+    },
+    "POST /api/announcements/ann_97d917438d60aba5/cancel": {
+      "count": 1,
+      "p50": 18.4,
+      "p95": 18.4
+    },
+    "POST /api/announcements/ann_641ba7b800601871/cancel": {
+      "count": 1,
+      "p50": 8.2,
+      "p95": 8.2
+    },
+    "POST /api/announcements/ann_33b411758b350dc7/cancel": {
+      "count": 1,
+      "p50": 7.8,
+      "p95": 7.8
+    },
+    "POST /api/announcements/ann_00300cd3c7c270e3/cancel": {
+      "count": 1,
+      "p50": 9.5,
+      "p95": 9.5
+    },
+    "POST /api/announcements/ann_7c109ac1f8bfcf07/cancel": {
+      "count": 1,
+      "p50": 18.6,
+      "p95": 18.6
+    },
+    "POST /api/announcements/ann_a4a101bffc5b1426/cancel": {
+      "count": 1,
+      "p50": 15.9,
+      "p95": 15.9
+    },
+    "POST /api/announcements/ann_f23b38010b654e8e/cancel": {
+      "count": 1,
+      "p50": 15.2,
+      "p95": 15.2
+    },
+    "POST /api/announcements/ann_4bb542cb257e0442/cancel": {
+      "count": 1,
+      "p50": 29.1,
+      "p95": 29.1
+    },
+    "POST /api/announcements/ann_4231ba50a126a7f3/cancel": {
+      "count": 1,
+      "p50": 13.6,
+      "p95": 13.6
+    },
+    "POST /api/announcements/ann_ae5f18d55bab223c/cancel": {
+      "count": 1,
+      "p50": 10.1,
+      "p95": 10.1
+    },
+    "POST /api/announcements/ann_c83abe3de85f5f27/cancel": {
+      "count": 1,
+      "p50": 9.2,
+      "p95": 9.2
+    },
+    "POST /api/announcements/ann_e511154f637f973b/cancel": {
+      "count": 1,
+      "p50": 16.1,
+      "p95": 16.1
+    },
+    "POST /api/announcements/ann_2371909877c30570/cancel": {
+      "count": 1,
+      "p50": 4.1,
+      "p95": 4.1
+    },
+    "POST /api/announcements/ann_ce7182681e4534d4/cancel": {
+      "count": 1,
+      "p50": 13,
+      "p95": 13
+    },
+    "POST /api/announcements/ann_3a192b4d01ef2c8f/cancel": {
+      "count": 1,
+      "p50": 5.5,
+      "p95": 5.5
+    },
+    "POST /api/announcements/ann_f9f678985d6908d7/cancel": {
+      "count": 1,
+      "p50": 3.9,
+      "p95": 3.9
+    },
+    "POST /api/announcements/ann_d4be02335442d008/cancel": {
+      "count": 1,
+      "p50": 9.2,
+      "p95": 9.2
+    },
+    "POST /api/announcements/ann_857d6ea2c42cf994/cancel": {
+      "count": 1,
+      "p50": 13.8,
+      "p95": 13.8
+    },
+    "POST /api/announcements/ann_b98a2b32820f6da6/cancel": {
+      "count": 1,
+      "p50": 17.8,
+      "p95": 17.8
+    },
+    "POST /api/announcements/ann_90410df954e0cc3b/cancel": {
+      "count": 1,
+      "p50": 17,
+      "p95": 17
+    },
+    "POST /api/announcements/ann_1a3e9010c4eed095/cancel": {
+      "count": 1,
+      "p50": 13.1,
+      "p95": 13.1
+    },
+    "POST /api/announcements/ann_44c83abeac4bfe46/cancel": {
+      "count": 1,
+      "p50": 13.2,
+      "p95": 13.2
+    },
+    "POST /api/announcements/ann_c0c5604295e759b4/cancel": {
+      "count": 1,
+      "p50": 9.4,
+      "p95": 9.4
+    },
+    "POST /api/announcements/ann_66895beacb9b569f/cancel": {
+      "count": 1,
+      "p50": 8.4,
+      "p95": 8.4
+    },
+    "POST /api/announcements/ann_19e2ff56676610ec/cancel": {
+      "count": 1,
+      "p50": 5.9,
+      "p95": 5.9
+    },
+    "POST /api/announcements/ann_78c2e0105b56a98b/cancel": {
+      "count": 1,
+      "p50": 2.9,
+      "p95": 2.9
+    },
+    "POST /api/announcements/ann_a1fd5e28d0c248d6/cancel": {
+      "count": 1,
+      "p50": 5,
+      "p95": 5
+    },
+    "POST /api/announcements/ann_9865359911550c55/cancel": {
+      "count": 1,
+      "p50": 4.8,
+      "p95": 4.8
+    },
+    "POST /api/announcements/ann_f4ef43adc255d23e/cancel": {
+      "count": 1,
+      "p50": 20.7,
+      "p95": 20.7
+    },
+    "POST /api/announcements/ann_d9fd59247b412527/cancel": {
+      "count": 1,
+      "p50": 15.3,
+      "p95": 15.3
+    },
+    "POST /api/announcements/ann_541983a96ae5e1a7/cancel": {
+      "count": 1,
+      "p50": 10.4,
+      "p95": 10.4
+    },
+    "POST /api/announcements/ann_98550641b6d55f66/cancel": {
+      "count": 1,
+      "p50": 11.6,
+      "p95": 11.6
+    },
+    "POST /api/announcements/ann_4c3aceb7daa9a930/cancel": {
+      "count": 1,
+      "p50": 11.9,
+      "p95": 11.9
+    },
+    "POST /api/announcements/ann_80da0bf44f1923d4/cancel": {
+      "count": 1,
+      "p50": 9.2,
+      "p95": 9.2
+    },
+    "POST /api/announcements/ann_f747363a9ea6e93a/cancel": {
+      "count": 1,
+      "p50": 18,
+      "p95": 18
+    },
+    "POST /api/announcements/ann_f0484318bfbde105/cancel": {
+      "count": 1,
+      "p50": 8.6,
+      "p95": 8.6
+    },
+    "POST /api/announcements/ann_41b6f0fe3df244e3/cancel": {
+      "count": 1,
+      "p50": 10.6,
+      "p95": 10.6
+    },
+    "POST /api/announcements/ann_aaf55cbc21ef28d4/cancel": {
+      "count": 1,
+      "p50": 14.5,
+      "p95": 14.5
+    },
+    "POST /api/announcements/ann_94acf20990778bda/cancel": {
+      "count": 1,
+      "p50": 13.7,
+      "p95": 13.7
+    },
+    "POST /api/announcements/ann_d1661ee83f7f4b26/cancel": {
+      "count": 1,
+      "p50": 15.3,
+      "p95": 15.3
+    },
+    "POST /api/announcements/ann_3a86e20705736957/cancel": {
+      "count": 1,
+      "p50": 12.2,
+      "p95": 12.2
+    },
+    "POST /api/announcements/ann_44f17be57cc5f66e/cancel": {
+      "count": 1,
+      "p50": 10.8,
+      "p95": 10.8
+    },
+    "POST /api/announcements/ann_8a19ac28b7466fa2/cancel": {
+      "count": 1,
+      "p50": 15.9,
+      "p95": 15.9
+    },
+    "POST /api/announcements/ann_c625d6d92d0140b1/cancel": {
+      "count": 1,
+      "p50": 8.7,
+      "p95": 8.7
+    },
+    "POST /api/announcements/ann_f46986228bdc156e/cancel": {
+      "count": 1,
+      "p50": 7.4,
+      "p95": 7.4
+    },
+    "POST /api/announcements/ann_28d2b5d2936799db/cancel": {
+      "count": 1,
+      "p50": 16.1,
+      "p95": 16.1
+    },
+    "POST /api/announcements/ann_e0776747dcdb745b/cancel": {
+      "count": 1,
+      "p50": 14,
+      "p95": 14
+    },
+    "POST /api/announcements/ann_6c1afe782e2f953d/cancel": {
+      "count": 1,
+      "p50": 9.6,
+      "p95": 9.6
+    },
+    "POST /api/announcements/ann_b6df0279094758fe/cancel": {
+      "count": 1,
+      "p50": 15.8,
+      "p95": 15.8
+    },
+    "POST /api/announcements/ann_7801f72d3e0d2d98/cancel": {
+      "count": 1,
+      "p50": 11.6,
+      "p95": 11.6
+    },
+    "POST /api/announcements/ann_ac6a2d432a723e1a/cancel": {
+      "count": 1,
+      "p50": 11.4,
+      "p95": 11.4
+    },
+    "POST /api/announcements/ann_5cd0917a38b4748c/cancel": {
+      "count": 1,
+      "p50": 8.2,
+      "p95": 8.2
+    },
+    "POST /api/announcements/ann_b3cfae080f193e34/cancel": {
+      "count": 1,
+      "p50": 8.8,
+      "p95": 8.8
+    },
+    "POST /api/announcements/ann_b3b51e149f8730c3/cancel": {
+      "count": 1,
+      "p50": 11.4,
+      "p95": 11.4
+    },
+    "POST /api/announcements/ann_040a599796af288c/cancel": {
+      "count": 1,
+      "p50": 11.9,
+      "p95": 11.9
+    },
+    "POST /api/announcements/ann_6dc9b00424fa90a7/cancel": {
+      "count": 1,
+      "p50": 22.9,
+      "p95": 22.9
+    },
+    "POST /api/announcements/ann_5aaad66159b869a1/cancel": {
+      "count": 1,
+      "p50": 21.4,
+      "p95": 21.4
+    },
+    "POST /api/announcements/ann_c6e2e2a4db0d4be5/cancel": {
+      "count": 1,
+      "p50": 14.3,
+      "p95": 14.3
+    },
+    "POST /api/announcements/ann_8831194b1e078260/cancel": {
+      "count": 1,
+      "p50": 32.8,
+      "p95": 32.8
+    },
+    "POST /api/announcements/ann_164849ae1f99f282/cancel": {
+      "count": 1,
+      "p50": 29.4,
+      "p95": 29.4
+    },
+    "POST /api/announcements/ann_059dfa4edc3de873/cancel": {
+      "count": 1,
+      "p50": 19.1,
+      "p95": 19.1
+    },
+    "POST /api/announcements/ann_04f04b4d4b49fcc1/cancel": {
+      "count": 1,
+      "p50": 13.7,
+      "p95": 13.7
+    },
+    "POST /api/announcements/ann_283621609f53a658/cancel": {
+      "count": 1,
+      "p50": 17.9,
+      "p95": 17.9
+    },
+    "POST /api/announcements/ann_d135c21ba8f02924/cancel": {
+      "count": 1,
+      "p50": 8.8,
+      "p95": 8.8
+    },
+    "POST /api/announcements/ann_2dc88e97bacd1f98/cancel": {
+      "count": 1,
+      "p50": 8.7,
+      "p95": 8.7
+    },
+    "POST /api/announcements/ann_f98dbf2322c2023f/cancel": {
+      "count": 1,
+      "p50": 20,
+      "p95": 20
+    },
+    "POST /api/announcements/ann_83cde957bfd3de81/cancel": {
+      "count": 1,
+      "p50": 6.7,
+      "p95": 6.7
+    },
+    "POST /api/announcements/ann_60315f7a3f8f4cde/cancel": {
+      "count": 1,
+      "p50": 9.7,
+      "p95": 9.7
+    },
+    "POST /api/announcements/ann_f14d74ac8bac55d8/cancel": {
+      "count": 1,
+      "p50": 10.7,
+      "p95": 10.7
+    },
+    "POST /api/announcements/ann_0420b8b5fe805cb9/cancel": {
+      "count": 1,
+      "p50": 13,
+      "p95": 13
+    },
+    "POST /api/announcements/ann_4a2177b3ddece030/cancel": {
+      "count": 1,
+      "p50": 4.6,
+      "p95": 4.6
+    },
+    "POST /api/announcements/ann_062e9cffd11c9309/cancel": {
+      "count": 1,
+      "p50": 7.2,
+      "p95": 7.2
+    },
+    "POST /api/announcements/ann_505c761230592d20/cancel": {
+      "count": 1,
+      "p50": 16.3,
+      "p95": 16.3
+    },
+    "POST /api/announcements/ann_d76f442d86346a6b/cancel": {
+      "count": 1,
+      "p50": 14.6,
+      "p95": 14.6
+    },
+    "POST /api/announcements/ann_0b4513f662d7879d/cancel": {
+      "count": 1,
+      "p50": 13.7,
+      "p95": 13.7
+    },
+    "POST /api/announcements/ann_d2b20d9b473dc709/cancel": {
+      "count": 1,
+      "p50": 13.3,
+      "p95": 13.3
+    },
+    "POST /api/announcements/ann_4865e2328444fbf0/cancel": {
+      "count": 1,
+      "p50": 31.4,
+      "p95": 31.4
+    },
+    "POST /api/announcements/ann_374864249ec6c67a/cancel": {
+      "count": 1,
+      "p50": 10.5,
+      "p95": 10.5
+    },
+    "POST /api/announcements/ann_7ed92c6a8c34bba2/cancel": {
+      "count": 1,
+      "p50": 15.1,
+      "p95": 15.1
+    },
+    "POST /api/announcements/ann_023546e6c6c06589/cancel": {
+      "count": 1,
+      "p50": 6.1,
+      "p95": 6.1
+    },
+    "POST /api/announcements/ann_43da36b44c9cc6e1/cancel": {
+      "count": 1,
+      "p50": 22.5,
+      "p95": 22.5
+    },
+    "POST /api/announcements/ann_5db51ba22573c9e5/cancel": {
+      "count": 1,
+      "p50": 19.3,
+      "p95": 19.3
+    },
+    "POST /api/announcements/ann_5ab94c155471fa27/cancel": {
+      "count": 1,
+      "p50": 10.8,
+      "p95": 10.8
+    },
+    "POST /api/announcements/ann_a5926c1c7b66a08e/cancel": {
+      "count": 1,
+      "p50": 15.4,
+      "p95": 15.4
+    },
+    "POST /api/announcements/ann_0845351d4aa5b9db/cancel": {
+      "count": 1,
+      "p50": 6.6,
+      "p95": 6.6
+    },
+    "POST /api/announcements/ann_912c97603598f158/cancel": {
+      "count": 1,
+      "p50": 6.8,
+      "p95": 6.8
+    },
+    "POST /api/announcements/ann_03392fc9a1fc5b12/cancel": {
+      "count": 1,
+      "p50": 3.8,
+      "p95": 3.8
+    },
+    "POST /api/announcements/ann_20523b36093c8079/cancel": {
+      "count": 1,
+      "p50": 20,
+      "p95": 20
+    },
+    "POST /api/announcements/ann_d7147a35f5a6b870/cancel": {
+      "count": 1,
+      "p50": 24.9,
+      "p95": 24.9
+    },
+    "POST /api/announcements/ann_755805f43a49fc13/cancel": {
+      "count": 1,
+      "p50": 27.2,
+      "p95": 27.2
+    },
+    "POST /api/announcements/ann_0a0694c4946a6011/cancel": {
+      "count": 1,
+      "p50": 11.3,
+      "p95": 11.3
+    },
+    "POST /api/announcements/ann_57b28589c7a837b5/cancel": {
+      "count": 1,
+      "p50": 10.2,
+      "p95": 10.2
+    },
+    "POST /api/announcements/ann_b6a974a2b0e77968/cancel": {
+      "count": 1,
+      "p50": 10.4,
+      "p95": 10.4
+    },
+    "POST /api/announcements/ann_412dbeb8e2e97323/cancel": {
+      "count": 1,
+      "p50": 15.6,
+      "p95": 15.6
+    },
+    "POST /api/announcements/ann_bb87c26ec576fd24/cancel": {
+      "count": 1,
+      "p50": 18.8,
+      "p95": 18.8
+    },
+    "POST /api/announcements/ann_4a0c0dd75ac4c630/cancel": {
+      "count": 1,
+      "p50": 36,
+      "p95": 36
+    },
+    "POST /api/announcements/ann_b4b314ce02193e8e/cancel": {
+      "count": 1,
+      "p50": 36.3,
+      "p95": 36.3
+    },
+    "POST /api/announcements/ann_bab5f65086f3796d/cancel": {
+      "count": 1,
+      "p50": 23.8,
+      "p95": 23.8
+    },
+    "POST /api/announcements/ann_ada7018af6c8ad6d/cancel": {
+      "count": 1,
+      "p50": 34.9,
+      "p95": 34.9
+    },
+    "POST /api/announcements/ann_55e7e99435a86535/cancel": {
+      "count": 1,
+      "p50": 7.2,
+      "p95": 7.2
+    },
+    "POST /api/announcements/ann_74b3d7b48f13770c/cancel": {
+      "count": 1,
+      "p50": 17.7,
+      "p95": 17.7
+    },
+    "POST /api/announcements/ann_5ca983d525c90049/cancel": {
+      "count": 1,
+      "p50": 28.5,
+      "p95": 28.5
+    },
+    "POST /api/announcements/ann_7d8d207d48694946/cancel": {
+      "count": 1,
+      "p50": 21.2,
+      "p95": 21.2
+    },
+    "POST /api/announcements/ann_ecb9fc96a2074ff1/cancel": {
+      "count": 1,
+      "p50": 15.7,
+      "p95": 15.7
+    },
+    "POST /api/announcements/ann_4ad471edba0f87cb/cancel": {
+      "count": 1,
+      "p50": 38.7,
+      "p95": 38.7
+    },
+    "POST /api/announcements/ann_3925bdfc6a7ca144/cancel": {
+      "count": 1,
+      "p50": 46.7,
+      "p95": 46.7
+    },
+    "POST /api/announcements/ann_79077b1db010c7ee/cancel": {
+      "count": 1,
+      "p50": 48.5,
+      "p95": 48.5
+    },
+    "POST /api/announcements/ann_58768115013cc951/cancel": {
+      "count": 1,
+      "p50": 39.7,
+      "p95": 39.7
+    },
+    "POST /api/announcements/ann_6a02dfc379901ba9/cancel": {
+      "count": 1,
+      "p50": 38.6,
+      "p95": 38.6
+    },
+    "POST /api/announcements/ann_92ab165a00a7220d/cancel": {
+      "count": 1,
+      "p50": 39.6,
+      "p95": 39.6
+    },
+    "POST /api/announcements/ann_46c09a873be4d06c/cancel": {
+      "count": 1,
+      "p50": 64.7,
+      "p95": 64.7
+    },
+    "POST /api/announcements/ann_0340bf15d596d895/cancel": {
+      "count": 1,
+      "p50": 22.2,
+      "p95": 22.2
+    },
+    "POST /api/announcements/ann_011d6c1e4c309bca/cancel": {
+      "count": 1,
+      "p50": 35.1,
+      "p95": 35.1
+    },
+    "POST /api/announcements/ann_1ee2cd406f827a39/cancel": {
+      "count": 1,
+      "p50": 21.6,
+      "p95": 21.6
+    },
+    "POST /api/announcements/ann_a76aa02728c6b8fa/cancel": {
+      "count": 1,
+      "p50": 18,
+      "p95": 18
+    },
+    "POST /api/announcements/ann_c907c59fa3245d18/cancel": {
+      "count": 1,
+      "p50": 20.8,
+      "p95": 20.8
+    },
+    "POST /api/announcements/ann_4fc08b77dd6799d8/cancel": {
+      "count": 1,
+      "p50": 23.5,
+      "p95": 23.5
+    },
+    "POST /api/announcements/ann_3250ed122b8715e6/cancel": {
+      "count": 1,
+      "p50": 26.8,
+      "p95": 26.8
+    },
+    "POST /api/announcements/ann_07707b984867c6fe/cancel": {
+      "count": 1,
+      "p50": 24.4,
+      "p95": 24.4
+    },
+    "POST /api/announcements/ann_fecbc5f95df0e213/cancel": {
+      "count": 1,
+      "p50": 24.2,
+      "p95": 24.2
+    },
+    "POST /api/announcements/ann_286698c909f3b3e5/cancel": {
+      "count": 1,
+      "p50": 26.3,
+      "p95": 26.3
+    },
+    "POST /api/announcements/ann_081d0eaa02afc218/cancel": {
+      "count": 1,
+      "p50": 26.1,
+      "p95": 26.1
+    },
+    "POST /api/announcements/ann_68ad3514151489f8/cancel": {
+      "count": 1,
+      "p50": 12.6,
+      "p95": 12.6
+    },
+    "POST /api/announcements/ann_91e17914578a7468/cancel": {
+      "count": 1,
+      "p50": 17.8,
+      "p95": 17.8
+    },
+    "POST /api/announcements/ann_2dcb4e74e37bf3e5/cancel": {
+      "count": 1,
+      "p50": 20.3,
+      "p95": 20.3
+    },
+    "POST /api/announcements/ann_5214147812eb00b8/cancel": {
+      "count": 1,
+      "p50": 8.5,
+      "p95": 8.5
+    },
+    "POST /api/announcements/ann_f4a2811fff900f5c/cancel": {
+      "count": 1,
+      "p50": 8.1,
+      "p95": 8.1
+    },
+    "POST /api/announcements/ann_a71e3583c1decab8/cancel": {
+      "count": 1,
+      "p50": 29,
+      "p95": 29
+    },
+    "POST /api/announcements/ann_9b16bbf292eeb2ff/cancel": {
+      "count": 1,
+      "p50": 9.2,
+      "p95": 9.2
+    },
+    "POST /api/announcements/ann_9d852594bfa38137/cancel": {
+      "count": 1,
+      "p50": 10.3,
+      "p95": 10.3
+    },
+    "POST /api/announcements/ann_411a654bf08e32ba/cancel": {
+      "count": 1,
+      "p50": 12.3,
+      "p95": 12.3
+    },
+    "POST /api/announcements/ann_ab4a089a6cba8cd8/cancel": {
+      "count": 1,
+      "p50": 24.9,
+      "p95": 24.9
+    },
+    "POST /api/announcements/ann_06257dbc29fad73b/cancel": {
+      "count": 1,
+      "p50": 8.4,
+      "p95": 8.4
+    },
+    "POST /api/announcements/ann_5acedad671788565/cancel": {
+      "count": 1,
+      "p50": 5.9,
+      "p95": 5.9
+    },
+    "POST /api/announcements/ann_08aa7ac71fd25fe9/cancel": {
+      "count": 1,
+      "p50": 10,
+      "p95": 10
+    },
+    "POST /api/announcements/ann_ed344204a70aa8d1/cancel": {
+      "count": 1,
+      "p50": 12.5,
+      "p95": 12.5
+    },
+    "POST /api/announcements/ann_7138d60b47ba6ae7/cancel": {
+      "count": 1,
+      "p50": 27.2,
+      "p95": 27.2
+    },
+    "POST /api/announcements/ann_8e0db4f850f23bcc/cancel": {
+      "count": 1,
+      "p50": 27.3,
+      "p95": 27.3
+    },
+    "POST /api/announcements/ann_ac3ecf12e6813053/cancel": {
+      "count": 1,
+      "p50": 33.8,
+      "p95": 33.8
+    },
+    "POST /api/announcements/ann_3c9fe76c3f2f2659/cancel": {
+      "count": 1,
+      "p50": 33.9,
+      "p95": 33.9
+    },
+    "POST /api/announcements/ann_d1e0e03a5757a9e3/cancel": {
+      "count": 1,
+      "p50": 29.2,
+      "p95": 29.2
+    },
+    "POST /api/announcements/ann_c4aa8256a56d5e91/cancel": {
+      "count": 1,
+      "p50": 10.5,
+      "p95": 10.5
+    },
+    "POST /api/announcements/ann_b84144db9546cc5b/cancel": {
+      "count": 1,
+      "p50": 13.8,
+      "p95": 13.8
+    },
+    "POST /api/announcements/ann_125b64cc8ee6edf6/cancel": {
+      "count": 1,
+      "p50": 8.4,
+      "p95": 8.4
+    },
+    "POST /api/announcements/ann_4941f3be168bff29/cancel": {
+      "count": 1,
+      "p50": 4,
+      "p95": 4
+    },
+    "POST /api/announcements/ann_90ff69189cec188c/cancel": {
+      "count": 1,
+      "p50": 12.3,
+      "p95": 12.3
+    },
+    "POST /api/announcements/ann_4b835c7402020417/cancel": {
+      "count": 1,
+      "p50": 13.3,
+      "p95": 13.3
+    },
+    "POST /api/announcements/ann_16293fb070d912bd/cancel": {
+      "count": 1,
+      "p50": 8.7,
+      "p95": 8.7
+    },
+    "POST /api/announcements/ann_cd46e00368e5c621/cancel": {
+      "count": 1,
+      "p50": 36.4,
+      "p95": 36.4
+    },
+    "POST /api/announcements/ann_76d57a2695d88129/cancel": {
+      "count": 1,
+      "p50": 19.4,
+      "p95": 19.4
+    },
+    "POST /api/announcements/ann_7687bc1ba1dd8086/cancel": {
+      "count": 1,
+      "p50": 20,
+      "p95": 20
+    },
+    "POST /api/announcements/ann_f650eb5c00f14787/cancel": {
+      "count": 1,
+      "p50": 42.6,
+      "p95": 42.6
+    },
+    "POST /api/announcements/ann_41acfdf010042534/cancel": {
+      "count": 1,
+      "p50": 40,
+      "p95": 40
+    },
+    "POST /api/announcements/ann_591b876fb62dd647/cancel": {
+      "count": 1,
+      "p50": 30.5,
+      "p95": 30.5
+    },
+    "POST /api/announcements/ann_c963dc2475ba2774/cancel": {
+      "count": 1,
+      "p50": 31.7,
+      "p95": 31.7
+    },
+    "POST /api/announcements/ann_23563acdc2265c75/cancel": {
+      "count": 1,
+      "p50": 15.6,
+      "p95": 15.6
+    },
+    "POST /api/announcements/ann_51664dcef6cdc1a5/cancel": {
+      "count": 1,
+      "p50": 17.7,
+      "p95": 17.7
+    },
+    "POST /api/announcements/ann_d4e1e0d2254a50c3/cancel": {
+      "count": 1,
+      "p50": 38.2,
+      "p95": 38.2
+    },
+    "POST /api/announcements/ann_8bd610d90e978c30/cancel": {
+      "count": 1,
+      "p50": 13.7,
+      "p95": 13.7
+    },
+    "POST /api/announcements/ann_7f7264ca82c35fa5/cancel": {
+      "count": 1,
+      "p50": 12.5,
+      "p95": 12.5
+    },
+    "POST /api/announcements/ann_a8a5663996de145d/cancel": {
+      "count": 1,
+      "p50": 12.3,
+      "p95": 12.3
+    },
+    "POST /api/announcements/ann_c13c64502bd86f9a/cancel": {
+      "count": 1,
+      "p50": 11.6,
+      "p95": 11.6
+    },
+    "POST /api/announcements/ann_3221ab5b6570f0a8/cancel": {
+      "count": 1,
+      "p50": 13.2,
+      "p95": 13.2
+    },
+    "POST /api/announcements/ann_9ff453d54b2e8946/cancel": {
+      "count": 1,
+      "p50": 14.4,
+      "p95": 14.4
+    },
+    "POST /api/announcements/ann_da19b0eac34fc608/cancel": {
+      "count": 1,
+      "p50": 15.6,
+      "p95": 15.6
+    },
+    "POST /api/announcements/ann_c65ab604851791b2/cancel": {
+      "count": 1,
+      "p50": 19.1,
+      "p95": 19.1
+    },
+    "POST /api/announcements/ann_70afcd4312712cc6/cancel": {
+      "count": 1,
+      "p50": 25.5,
+      "p95": 25.5
+    },
+    "POST /api/announcements/ann_4042aabe7606435b/cancel": {
+      "count": 1,
+      "p50": 42.4,
+      "p95": 42.4
+    },
+    "POST /api/announcements/ann_0be8fecad20edb1b/cancel": {
+      "count": 1,
+      "p50": 31.6,
+      "p95": 31.6
+    },
+    "POST /api/announcements/ann_b920f3a156198d9d/cancel": {
+      "count": 1,
+      "p50": 16.7,
+      "p95": 16.7
+    },
+    "POST /api/announcements/ann_32e295d491779744/cancel": {
+      "count": 1,
+      "p50": 16.9,
+      "p95": 16.9
+    },
+    "POST /api/announcements/ann_07a8e9b6df38b8d8/cancel": {
+      "count": 1,
+      "p50": 40.2,
+      "p95": 40.2
+    },
+    "POST /api/announcements/ann_7efa574cd90927a5/cancel": {
+      "count": 1,
+      "p50": 41.8,
+      "p95": 41.8
+    },
+    "POST /api/announcements/ann_8dba985f94191448/cancel": {
+      "count": 1,
+      "p50": 18.1,
+      "p95": 18.1
+    },
+    "POST /api/announcements/ann_ea1e5a1d97804520/cancel": {
+      "count": 1,
+      "p50": 18.5,
+      "p95": 18.5
+    },
+    "POST /api/announcements/ann_dd35426f7f0482d8/cancel": {
+      "count": 1,
+      "p50": 16.9,
+      "p95": 16.9
+    },
+    "POST /api/announcements/ann_ddc3cd3b7a3fd31b/cancel": {
+      "count": 1,
+      "p50": 22,
+      "p95": 22
+    },
+    "POST /api/announcements/ann_201426d122a881ac/cancel": {
+      "count": 1,
+      "p50": 23.6,
+      "p95": 23.6
+    },
+    "POST /api/announcements/ann_ddeeb75def362e70/cancel": {
+      "count": 1,
+      "p50": 27.7,
+      "p95": 27.7
+    },
+    "POST /api/announcements/ann_df30105a2f98f7a0/cancel": {
+      "count": 1,
+      "p50": 36.5,
+      "p95": 36.5
+    },
+    "POST /api/announcements/ann_bf664e58150bf4ea/cancel": {
+      "count": 1,
+      "p50": 33.2,
+      "p95": 33.2
+    },
+    "POST /api/announcements/ann_b97cf1ab93d14999/cancel": {
+      "count": 1,
+      "p50": 41.6,
+      "p95": 41.6
+    },
+    "POST /api/announcements/ann_562b7f1734d43f34/cancel": {
+      "count": 1,
+      "p50": 21.3,
+      "p95": 21.3
+    },
+    "POST /api/announcements/ann_4f7629981bb4689a/cancel": {
+      "count": 1,
+      "p50": 15.8,
+      "p95": 15.8
+    },
+    "POST /api/announcements/ann_52691a4d80244118/cancel": {
+      "count": 1,
+      "p50": 6.5,
+      "p95": 6.5
+    },
+    "POST /api/announcements/ann_c2251245681218fd/cancel": {
+      "count": 1,
+      "p50": 7.5,
+      "p95": 7.5
+    },
+    "POST /api/announcements/ann_37d284e9cef0d099/cancel": {
+      "count": 1,
+      "p50": 6.1,
+      "p95": 6.1
+    },
+    "POST /api/announcements/ann_c9ddb7f173a24106/cancel": {
+      "count": 1,
+      "p50": 15.3,
+      "p95": 15.3
+    },
+    "POST /api/announcements/ann_f8eb4d50ca37b5be/cancel": {
+      "count": 1,
+      "p50": 31.6,
+      "p95": 31.6
+    },
+    "POST /api/announcements/ann_e5eb40cd56aacd8a/cancel": {
+      "count": 1,
+      "p50": 30.9,
+      "p95": 30.9
+    },
+    "POST /api/announcements/ann_a765b050dbb22a38/cancel": {
+      "count": 1,
+      "p50": 35.6,
+      "p95": 35.6
+    },
+    "POST /api/announcements/ann_b5fdfc71f0390366/cancel": {
+      "count": 1,
+      "p50": 20.7,
+      "p95": 20.7
+    },
+    "POST /api/announcements/ann_27af6b71cc891a7d/cancel": {
+      "count": 1,
+      "p50": 36.4,
+      "p95": 36.4
+    },
+    "POST /api/announcements/ann_5a0cd41ad841cf47/cancel": {
+      "count": 1,
+      "p50": 41.4,
+      "p95": 41.4
+    },
+    "POST /api/announcements/ann_373eca33b15bb218/cancel": {
+      "count": 1,
+      "p50": 38.7,
+      "p95": 38.7
+    },
+    "POST /api/announcements/ann_0a8745ce49f10377/cancel": {
+      "count": 1,
+      "p50": 24.2,
+      "p95": 24.2
+    },
+    "POST /api/announcements/ann_8cf5df779356745a/cancel": {
+      "count": 1,
+      "p50": 70.9,
+      "p95": 70.9
+    },
+    "POST /api/announcements/ann_3638de6e55d66965/cancel": {
+      "count": 1,
+      "p50": 52.7,
+      "p95": 52.7
+    },
+    "POST /api/announcements/ann_be4f23887a5a7f58/cancel": {
+      "count": 1,
+      "p50": 36.5,
+      "p95": 36.5
+    },
+    "POST /api/announcements/ann_77441ea3b1d2f71d/cancel": {
+      "count": 1,
+      "p50": 39.2,
+      "p95": 39.2
+    },
+    "POST /api/announcements/ann_188fb84a119ea1f9/cancel": {
+      "count": 1,
+      "p50": 64.8,
+      "p95": 64.8
+    },
+    "POST /api/announcements/ann_e10551a20d73ec86/cancel": {
+      "count": 1,
+      "p50": 10.7,
+      "p95": 10.7
+    },
+    "POST /api/announcements/ann_333eae937d289e71/cancel": {
+      "count": 1,
+      "p50": 27.5,
+      "p95": 27.5
+    },
+    "POST /api/announcements/ann_4b07dcfc83ac83ca/cancel": {
+      "count": 1,
+      "p50": 25.3,
+      "p95": 25.3
+    },
+    "POST /api/announcements/ann_5c6d31ffed2a5da9/cancel": {
+      "count": 1,
+      "p50": 27.1,
+      "p95": 27.1
+    },
+    "POST /api/announcements/ann_1439e6e048ca1d68/cancel": {
+      "count": 1,
+      "p50": 27.3,
+      "p95": 27.3
+    },
+    "POST /api/announcements/ann_6945b3f23265be7b/cancel": {
+      "count": 1,
+      "p50": 12.5,
+      "p95": 12.5
+    },
+    "POST /api/announcements/ann_9fd3c46eb041c94e/cancel": {
+      "count": 1,
+      "p50": 12.3,
+      "p95": 12.3
+    },
+    "POST /api/announcements/ann_a95f26c1dc297b72/cancel": {
+      "count": 1,
+      "p50": 13.3,
+      "p95": 13.3
+    },
+    "POST /api/announcements/ann_573a343aa37f99f6/cancel": {
+      "count": 1,
+      "p50": 23.2,
+      "p95": 23.2
+    },
+    "POST /api/announcements/ann_9c95d02102359dc0/cancel": {
+      "count": 1,
+      "p50": 28.4,
+      "p95": 28.4
+    },
+    "POST /api/announcements/ann_52adc7de2d6ff430/cancel": {
+      "count": 1,
+      "p50": 10.4,
+      "p95": 10.4
+    },
+    "POST /api/announcements/ann_4b04bbb57c2dc5ef/cancel": {
+      "count": 1,
+      "p50": 11,
+      "p95": 11
+    },
+    "POST /api/announcements/ann_6398037131f83fc5/cancel": {
+      "count": 1,
+      "p50": 39.1,
+      "p95": 39.1
+    },
+    "POST /api/announcements/ann_f7c360a003537f33/cancel": {
+      "count": 1,
+      "p50": 11.7,
+      "p95": 11.7
+    },
+    "POST /api/announcements/ann_4ef17e7b57c2c353/cancel": {
+      "count": 1,
+      "p50": 11.8,
+      "p95": 11.8
+    },
+    "POST /api/announcements/ann_7871f608ba257f68/cancel": {
+      "count": 1,
+      "p50": 22.4,
+      "p95": 22.4
+    },
+    "POST /api/announcements/ann_3dc0cf84e26f1063/cancel": {
+      "count": 1,
+      "p50": 22.2,
+      "p95": 22.2
+    },
+    "POST /api/announcements/ann_dca1926c35d63308/cancel": {
+      "count": 1,
+      "p50": 23.3,
+      "p95": 23.3
+    },
+    "POST /api/announcements/ann_21f6c13c5ab3eb4d/cancel": {
+      "count": 1,
+      "p50": 43.4,
+      "p95": 43.4
+    },
+    "POST /api/announcements/ann_37de41389be89ca3/cancel": {
+      "count": 1,
+      "p50": 27.1,
+      "p95": 27.1
+    },
+    "POST /api/announcements/ann_0c4fa5b4dce72b8a/cancel": {
+      "count": 1,
+      "p50": 48.7,
+      "p95": 48.7
+    },
+    "POST /api/announcements/ann_d2f72f27badf9f1c/cancel": {
+      "count": 1,
+      "p50": 24.4,
+      "p95": 24.4
+    },
+    "POST /api/announcements/ann_f25aa90ccb332ee8/cancel": {
+      "count": 1,
+      "p50": 21.5,
+      "p95": 21.5
+    },
+    "POST /api/announcements/ann_8d5a36377965c8d0/cancel": {
+      "count": 1,
+      "p50": 66.8,
+      "p95": 66.8
+    },
+    "POST /api/announcements/ann_63fd3c996654e907/cancel": {
+      "count": 1,
+      "p50": 45.1,
+      "p95": 45.1
+    },
+    "POST /api/announcements/ann_e303a8e97a9884fc/cancel": {
+      "count": 1,
+      "p50": 34.5,
+      "p95": 34.5
+    },
+    "POST /api/announcements/ann_4ad279b504307e36/cancel": {
+      "count": 1,
+      "p50": 35.1,
+      "p95": 35.1
+    },
+    "POST /api/announcements/ann_e718339318495831/cancel": {
+      "count": 1,
+      "p50": 71.5,
+      "p95": 71.5
+    },
+    "POST /api/announcements/ann_7f8765d89f3d769e/cancel": {
+      "count": 1,
+      "p50": 41.3,
+      "p95": 41.3
+    },
+    "POST /api/announcements/ann_b9692cdaf1b4c11c/cancel": {
+      "count": 1,
+      "p50": 33.7,
+      "p95": 33.7
+    },
+    "POST /api/announcements/ann_2725b10dcb98f6ec/cancel": {
+      "count": 1,
+      "p50": 64.2,
+      "p95": 64.2
+    },
+    "POST /api/announcements/ann_b08e97b2483e6ef0/cancel": {
+      "count": 1,
+      "p50": 49.8,
+      "p95": 49.8
+    },
+    "POST /api/announcements/ann_e8e35daa37738da9/cancel": {
+      "count": 1,
+      "p50": 40.8,
+      "p95": 40.8
+    },
+    "POST /api/announcements/ann_45a40ecfc536075c/cancel": {
+      "count": 1,
+      "p50": 31.1,
+      "p95": 31.1
+    },
+    "POST /api/announcements/ann_cc0eb297ab29b5ee/cancel": {
+      "count": 1,
+      "p50": 12.4,
+      "p95": 12.4
+    },
+    "POST /api/announcements/ann_33bdcd8d802aa705/cancel": {
+      "count": 1,
+      "p50": 11.4,
+      "p95": 11.4
+    },
+    "POST /api/announcements/ann_c8d76b49aad0a5cb/cancel": {
+      "count": 1,
+      "p50": 28.8,
+      "p95": 28.8
+    },
+    "POST /api/announcements/ann_a535f07edbe9f590/cancel": {
+      "count": 1,
+      "p50": 24.4,
+      "p95": 24.4
+    },
+    "POST /api/announcements/ann_a7500e40c9ba9f9d/cancel": {
+      "count": 1,
+      "p50": 24.2,
+      "p95": 24.2
+    },
+    "POST /api/announcements/ann_580f910330ab27e4/cancel": {
+      "count": 1,
+      "p50": 30.9,
+      "p95": 30.9
+    },
+    "POST /api/announcements/ann_31cd2edc566089f7/cancel": {
+      "count": 1,
+      "p50": 32.2,
+      "p95": 32.2
+    },
+    "POST /api/announcements/ann_89c9ea1521b66267/cancel": {
+      "count": 1,
+      "p50": 31.8,
+      "p95": 31.8
+    },
+    "POST /api/announcements/ann_8ca0b894de0f6a5a/cancel": {
+      "count": 1,
+      "p50": 23.1,
+      "p95": 23.1
+    },
+    "POST /api/announcements/ann_8117d0b71b89d9be/cancel": {
+      "count": 1,
+      "p50": 61.7,
+      "p95": 61.7
+    },
+    "POST /api/announcements/ann_57af65f39d39c9f8/cancel": {
+      "count": 1,
+      "p50": 64.1,
+      "p95": 64.1
+    },
+    "POST /api/announcements/ann_721a1203f98eec6c/cancel": {
+      "count": 1,
+      "p50": 72.5,
+      "p95": 72.5
+    },
+    "POST /api/announcements/ann_99a138ae263fb688/cancel": {
+      "count": 1,
+      "p50": 85,
+      "p95": 85
+    },
+    "POST /api/announcements/ann_f7c73e76da945b51/cancel": {
+      "count": 1,
+      "p50": 67.3,
+      "p95": 67.3
+    },
+    "POST /api/announcements/ann_60e2da8e25bb3ac2/cancel": {
+      "count": 1,
+      "p50": 50.8,
+      "p95": 50.8
+    },
+    "POST /api/announcements/ann_028bae4005834c1a/cancel": {
+      "count": 1,
+      "p50": 31.8,
+      "p95": 31.8
+    },
+    "POST /api/announcements/ann_96afaccb6227cd82/cancel": {
+      "count": 1,
+      "p50": 6.4,
+      "p95": 6.4
+    },
+    "POST /api/announcements/ann_a47758c8a8eca909/cancel": {
+      "count": 1,
+      "p50": 40.3,
+      "p95": 40.3
+    },
+    "POST /api/announcements/ann_746692e540c92379/cancel": {
+      "count": 1,
+      "p50": 34.2,
+      "p95": 34.2
+    },
+    "POST /api/announcements/ann_8bd853ec6bb8baa6/cancel": {
+      "count": 1,
+      "p50": 23.2,
+      "p95": 23.2
+    },
+    "POST /api/announcements/ann_753d68174e5308dd/cancel": {
+      "count": 1,
+      "p50": 67.8,
+      "p95": 67.8
+    },
+    "POST /api/announcements/ann_2a3c3aa59f81c00b/cancel": {
+      "count": 1,
+      "p50": 65.7,
+      "p95": 65.7
+    },
+    "POST /api/announcements/ann_42d63cada556a9f8/cancel": {
+      "count": 1,
+      "p50": 68,
+      "p95": 68
+    },
+    "POST /api/announcements/ann_da9b2dd66a686f28/cancel": {
+      "count": 1,
+      "p50": 62.7,
+      "p95": 62.7
+    },
+    "POST /api/announcements/ann_fa520dd4902438bb/cancel": {
+      "count": 1,
+      "p50": 58.4,
+      "p95": 58.4
+    },
+    "POST /api/announcements/ann_06642f5a4694fada/cancel": {
+      "count": 1,
+      "p50": 89.2,
+      "p95": 89.2
+    },
+    "POST /api/announcements/ann_1130d2d5521c2717/cancel": {
+      "count": 1,
+      "p50": 45.3,
+      "p95": 45.3
+    },
+    "POST /api/announcements/ann_4e917b08ac1b8179/cancel": {
+      "count": 1,
+      "p50": 46,
+      "p95": 46
+    },
+    "POST /api/announcements/ann_d5d491a354cb5fd7/cancel": {
+      "count": 1,
+      "p50": 21.1,
+      "p95": 21.1
+    },
+    "POST /api/announcements/ann_b05cc9d1e4f9d7e7/cancel": {
+      "count": 1,
+      "p50": 23.2,
+      "p95": 23.2
+    },
+    "POST /api/announcements/ann_0b9904dc9407131b/cancel": {
+      "count": 1,
+      "p50": 27.4,
+      "p95": 27.4
+    },
+    "POST /api/announcements/ann_37cd08db3b9241c3/cancel": {
+      "count": 1,
+      "p50": 40.6,
+      "p95": 40.6
+    },
+    "POST /api/announcements/ann_eeb2ba833cc0405d/cancel": {
+      "count": 1,
+      "p50": 92.5,
+      "p95": 92.5
+    },
+    "POST /api/announcements/ann_045df85bcf904fff/cancel": {
+      "count": 1,
+      "p50": 77.5,
+      "p95": 77.5
+    },
+    "POST /api/announcements/ann_4403300c541d4b51/cancel": {
+      "count": 1,
+      "p50": 46.7,
+      "p95": 46.7
+    },
+    "POST /api/announcements/ann_26d336e520b27dcf/cancel": {
+      "count": 1,
+      "p50": 42.8,
+      "p95": 42.8
+    },
+    "POST /api/announcements/ann_504cf97450499ba6/cancel": {
+      "count": 1,
+      "p50": 84.4,
+      "p95": 84.4
+    },
+    "POST /api/announcements/ann_a4c7582b49cd1816/cancel": {
+      "count": 1,
+      "p50": 39.7,
+      "p95": 39.7
+    },
+    "POST /api/announcements/ann_11b2b7915d60eb9f/cancel": {
+      "count": 1,
+      "p50": 25.9,
+      "p95": 25.9
+    },
+    "POST /api/announcements/ann_18ce5c485cf83556/cancel": {
+      "count": 1,
+      "p50": 29.2,
+      "p95": 29.2
+    },
+    "POST /api/announcements/ann_18de1bc9d9c97e91/cancel": {
+      "count": 1,
+      "p50": 20.7,
+      "p95": 20.7
+    },
+    "POST /api/announcements/ann_68114b38dbdc0607/cancel": {
+      "count": 1,
+      "p50": 24.4,
+      "p95": 24.4
+    },
+    "POST /api/announcements/ann_e03fd74aa2d65786/cancel": {
+      "count": 1,
+      "p50": 52.3,
+      "p95": 52.3
+    },
+    "POST /api/announcements/ann_6b973eb10e46c33e/cancel": {
+      "count": 1,
+      "p50": 31.6,
+      "p95": 31.6
+    },
+    "POST /api/announcements/ann_c9bc8b1e70db0c14/cancel": {
+      "count": 1,
+      "p50": 32.6,
+      "p95": 32.6
+    },
+    "POST /api/announcements/ann_19e0eabc4c7cd9d9/cancel": {
+      "count": 1,
+      "p50": 18.9,
+      "p95": 18.9
+    },
+    "POST /api/announcements/ann_95cb73f376827acb/cancel": {
+      "count": 1,
+      "p50": 30.9,
+      "p95": 30.9
+    },
+    "POST /api/announcements/ann_934dee844d86161e/cancel": {
+      "count": 1,
+      "p50": 27,
+      "p95": 27
+    },
+    "POST /api/announcements/ann_7779f3326625c741/cancel": {
+      "count": 1,
+      "p50": 21.9,
+      "p95": 21.9
+    },
+    "POST /api/announcements/ann_75f033c9ff251d73/cancel": {
+      "count": 1,
+      "p50": 40.6,
+      "p95": 40.6
+    },
+    "POST /api/announcements/ann_8597e7452ddedd6b/cancel": {
+      "count": 1,
+      "p50": 35.1,
+      "p95": 35.1
+    },
+    "POST /api/announcements/ann_8469f017ec697594/cancel": {
+      "count": 1,
+      "p50": 29.6,
+      "p95": 29.6
+    },
+    "POST /api/announcements/ann_c3b5b91607416eec/cancel": {
+      "count": 1,
+      "p50": 29.1,
+      "p95": 29.1
+    },
+    "POST /api/announcements/ann_ed0798953a7f540c/cancel": {
+      "count": 1,
+      "p50": 57.2,
+      "p95": 57.2
+    },
+    "POST /api/announcements/ann_3ad420d7e725c1a8/cancel": {
+      "count": 1,
+      "p50": 51.8,
+      "p95": 51.8
+    },
+    "POST /api/announcements/ann_3465ef62f6b1a3ed/cancel": {
+      "count": 1,
+      "p50": 38.5,
+      "p95": 38.5
+    },
+    "POST /api/announcements/ann_8fd64c88de8d0fac/cancel": {
+      "count": 1,
+      "p50": 27.6,
+      "p95": 27.6
+    },
+    "POST /api/announcements/ann_bda2bafdb1cfc7d6/cancel": {
+      "count": 1,
+      "p50": 37.2,
+      "p95": 37.2
+    },
+    "POST /api/announcements/ann_ebd86b1b3045b01a/cancel": {
+      "count": 1,
+      "p50": 19.8,
+      "p95": 19.8
+    },
+    "POST /api/announcements/ann_b31a0efae4fe419e/cancel": {
+      "count": 1,
+      "p50": 47.4,
+      "p95": 47.4
+    },
+    "POST /api/announcements/ann_cc92e8690122ff47/cancel": {
+      "count": 1,
+      "p50": 22.3,
+      "p95": 22.3
+    },
+    "POST /api/announcements/ann_10335d5e271a2462/cancel": {
+      "count": 1,
+      "p50": 22.4,
+      "p95": 22.4
+    },
+    "POST /api/announcements/ann_6c57e1e9937d164e/cancel": {
+      "count": 1,
+      "p50": 10,
+      "p95": 10
+    },
+    "POST /api/announcements/ann_08fab9b7eda47960/cancel": {
+      "count": 1,
+      "p50": 32.1,
+      "p95": 32.1
+    },
+    "POST /api/announcements/ann_f0d7f2d49978be0b/cancel": {
+      "count": 1,
+      "p50": 21.2,
+      "p95": 21.2
+    },
+    "POST /api/announcements/ann_19272a1db72e67c9/cancel": {
+      "count": 1,
+      "p50": 21.2,
+      "p95": 21.2
+    },
+    "POST /api/announcements/ann_d66b2861819c76d0/cancel": {
+      "count": 1,
+      "p50": 14.2,
+      "p95": 14.2
+    },
+    "POST /api/announcements/ann_2bb3529362aad24d/cancel": {
+      "count": 1,
+      "p50": 32.7,
+      "p95": 32.7
+    },
+    "POST /api/announcements/ann_704b7c49f6cf10a6/cancel": {
+      "count": 1,
+      "p50": 38.9,
+      "p95": 38.9
+    },
+    "POST /api/announcements/ann_14563e3b83005547/cancel": {
+      "count": 1,
+      "p50": 40.7,
+      "p95": 40.7
+    },
+    "POST /api/announcements/ann_efd6d4b51d0e062a/cancel": {
+      "count": 1,
+      "p50": 95.7,
+      "p95": 95.7
+    },
+    "POST /api/announcements/ann_afcd4a286168170d/cancel": {
+      "count": 1,
+      "p50": 37.6,
+      "p95": 37.6
+    },
+    "POST /api/announcements/ann_33ea2383b20e08e2/cancel": {
+      "count": 1,
+      "p50": 35,
+      "p95": 35
+    },
+    "POST /api/announcements/ann_7a0cef99b4998013/cancel": {
+      "count": 1,
+      "p50": 35.2,
+      "p95": 35.2
+    },
+    "POST /api/announcements/ann_c3f0d3cb7c093d23/cancel": {
+      "count": 1,
+      "p50": 33.3,
+      "p95": 33.3
+    },
+    "POST /api/announcements/ann_956eb0aa43cdfaf7/cancel": {
+      "count": 1,
+      "p50": 109.6,
+      "p95": 109.6
+    },
+    "POST /api/announcements/ann_d6e6bdfccd25e000/cancel": {
+      "count": 1,
+      "p50": 113.8,
+      "p95": 113.8
+    },
+    "POST /api/announcements/ann_5cdafac4c4d05e87/cancel": {
+      "count": 1,
+      "p50": 108.1,
+      "p95": 108.1
+    },
+    "POST /api/announcements/ann_94b3f3925c1cded4/cancel": {
+      "count": 1,
+      "p50": 43.2,
+      "p95": 43.2
+    },
+    "POST /api/announcements/ann_201687646a060967/cancel": {
+      "count": 1,
+      "p50": 37.2,
+      "p95": 37.2
+    },
+    "POST /api/announcements/ann_c3f59f9a34a88af5/cancel": {
+      "count": 1,
+      "p50": 33.3,
+      "p95": 33.3
+    },
+    "POST /api/announcements/ann_0142dcd7535fb54f/cancel": {
+      "count": 1,
+      "p50": 40,
+      "p95": 40
+    },
+    "POST /api/announcements/ann_bd0e1e8eed88e65b/cancel": {
+      "count": 1,
+      "p50": 39.2,
+      "p95": 39.2
+    },
+    "POST /api/announcements/ann_39c048b6fc1b6edc/cancel": {
+      "count": 1,
+      "p50": 38.4,
+      "p95": 38.4
+    },
+    "POST /api/announcements/ann_fbbd435e271dc156/cancel": {
+      "count": 1,
+      "p50": 39.5,
+      "p95": 39.5
+    },
+    "POST /api/announcements/ann_9e04d55ac0906a5b/cancel": {
+      "count": 1,
+      "p50": 40.3,
+      "p95": 40.3
+    },
+    "POST /api/announcements/ann_75c90adb184d7acc/cancel": {
+      "count": 1,
+      "p50": 28.9,
+      "p95": 28.9
+    },
+    "POST /api/announcements/ann_38c6660211b6624e/cancel": {
+      "count": 1,
+      "p50": 13.4,
+      "p95": 13.4
+    },
+    "POST /api/announcements/ann_84ee903f80c7a8a8/cancel": {
+      "count": 1,
+      "p50": 31.2,
+      "p95": 31.2
+    },
+    "POST /api/announcements/ann_113f450f0f774f37/cancel": {
+      "count": 1,
+      "p50": 34.3,
+      "p95": 34.3
+    },
+    "POST /api/announcements/ann_220bfe5cf0b5a844/cancel": {
+      "count": 1,
+      "p50": 35.3,
+      "p95": 35.3
+    },
+    "POST /api/announcements/ann_7721f03957741388/cancel": {
+      "count": 1,
+      "p50": 40.2,
+      "p95": 40.2
+    },
+    "POST /api/announcements/ann_77c5f22a335eef60/cancel": {
+      "count": 1,
+      "p50": 34.6,
+      "p95": 34.6
+    },
+    "POST /api/announcements/ann_ef745178a1484de9/cancel": {
+      "count": 1,
+      "p50": 32.6,
+      "p95": 32.6
+    },
+    "POST /api/announcements/ann_8c9b33e12573f46c/cancel": {
+      "count": 1,
+      "p50": 35.2,
+      "p95": 35.2
+    },
+    "POST /api/announcements/ann_33e45cca5f4f1701/cancel": {
+      "count": 1,
+      "p50": 35.6,
+      "p95": 35.6
+    },
+    "POST /api/announcements/ann_047787f251df72a2/cancel": {
+      "count": 1,
+      "p50": 35.2,
+      "p95": 35.2
+    },
+    "POST /api/announcements/ann_b3aad450c9dce7dd/cancel": {
+      "count": 1,
+      "p50": 37.2,
+      "p95": 37.2
+    },
+    "POST /api/announcements/ann_de8da86e3f3bb435/cancel": {
+      "count": 1,
+      "p50": 24.8,
+      "p95": 24.8
+    },
+    "POST /api/announcements/ann_80c9fc0130aa7637/cancel": {
+      "count": 1,
+      "p50": 20.1,
+      "p95": 20.1
+    },
+    "POST /api/announcements/ann_5b18c82bca8ec236/cancel": {
+      "count": 1,
+      "p50": 25.1,
+      "p95": 25.1
+    },
+    "POST /api/announcements/ann_ecbb83ee7ee3e49f/cancel": {
+      "count": 1,
+      "p50": 49.4,
+      "p95": 49.4
+    },
+    "POST /api/announcements/ann_432d6a73fecb9067/cancel": {
+      "count": 1,
+      "p50": 31.9,
+      "p95": 31.9
+    },
+    "POST /api/announcements/ann_8249b3f44d87350d/cancel": {
+      "count": 1,
+      "p50": 23.1,
+      "p95": 23.1
+    },
+    "POST /api/announcements/ann_925e5686ad8a8c3d/cancel": {
+      "count": 1,
+      "p50": 59.2,
+      "p95": 59.2
+    },
+    "POST /api/announcements/ann_d937591703f436da/cancel": {
+      "count": 1,
+      "p50": 58.2,
+      "p95": 58.2
+    },
+    "POST /api/announcements/ann_87bafcadd037eee6/cancel": {
+      "count": 1,
+      "p50": 52.9,
+      "p95": 52.9
+    },
+    "POST /api/announcements/ann_27d0a323ed3b4173/cancel": {
+      "count": 1,
+      "p50": 23.7,
+      "p95": 23.7
+    },
+    "POST /api/announcements/ann_bf654d66129e8a8d/cancel": {
+      "count": 1,
+      "p50": 9.4,
+      "p95": 9.4
+    },
+    "POST /api/announcements/ann_e021c6cc930c191b/cancel": {
+      "count": 1,
+      "p50": 17.7,
+      "p95": 17.7
+    },
+    "POST /api/announcements/ann_7e2c0857369dcc45/cancel": {
+      "count": 1,
+      "p50": 17.8,
+      "p95": 17.8
+    },
+    "POST /api/announcements/ann_41a3634ea8b712e1/cancel": {
+      "count": 1,
+      "p50": 22.3,
+      "p95": 22.3
+    },
+    "POST /api/announcements/ann_adbc69cc57d805e1/cancel": {
+      "count": 1,
+      "p50": 18,
+      "p95": 18
+    },
+    "POST /api/announcements/ann_a7989e7a1902daed/cancel": {
+      "count": 1,
+      "p50": 44.6,
+      "p95": 44.6
+    },
+    "POST /api/announcements/ann_8b4b90592e6d6734/cancel": {
+      "count": 1,
+      "p50": 51.6,
+      "p95": 51.6
+    },
+    "POST /api/announcements/ann_2757775085d0fa46/cancel": {
+      "count": 1,
+      "p50": 48.1,
+      "p95": 48.1
+    },
+    "POST /api/announcements/ann_bf2a1f93ec32b22e/cancel": {
+      "count": 1,
+      "p50": 93.7,
+      "p95": 93.7
+    },
+    "POST /api/announcements/ann_98853bb5d3842101/cancel": {
+      "count": 1,
+      "p50": 59,
+      "p95": 59
+    },
+    "POST /api/announcements/ann_7db4520ff85606cb/cancel": {
+      "count": 1,
+      "p50": 44.6,
+      "p95": 44.6
+    },
+    "POST /api/announcements/ann_4fd449ebfe8b9627/cancel": {
+      "count": 1,
+      "p50": 54.9,
+      "p95": 54.9
+    },
+    "POST /api/announcements/ann_f09bca89d737ff81/cancel": {
+      "count": 1,
+      "p50": 53.5,
+      "p95": 53.5
+    },
+    "POST /api/announcements/ann_c0e0db8031eca937/cancel": {
+      "count": 1,
+      "p50": 53.9,
+      "p95": 53.9
+    },
+    "POST /api/announcements/ann_464b490bc5f308b9/cancel": {
+      "count": 1,
+      "p50": 57.4,
+      "p95": 57.4
+    },
+    "POST /api/announcements/ann_2ed4d337abc068a6/cancel": {
+      "count": 1,
+      "p50": 48.1,
+      "p95": 48.1
+    },
+    "POST /api/announcements/ann_122c64f45b55f397/cancel": {
+      "count": 1,
+      "p50": 51.4,
+      "p95": 51.4
+    },
+    "POST /api/announcements/ann_c32e9d39d41ded74/cancel": {
+      "count": 1,
+      "p50": 36.8,
+      "p95": 36.8
+    },
+    "POST /api/announcements/ann_11285cd9373b537d/cancel": {
+      "count": 1,
+      "p50": 30.2,
+      "p95": 30.2
+    },
+    "POST /api/announcements/ann_ef7830c8d1e77c71/cancel": {
+      "count": 1,
+      "p50": 44.2,
+      "p95": 44.2
+    },
+    "POST /api/announcements/ann_de59a082e195ea04/cancel": {
+      "count": 1,
+      "p50": 37.6,
+      "p95": 37.6
+    },
+    "POST /api/announcements/ann_4ab54c443c3b05ad/cancel": {
+      "count": 1,
+      "p50": 26,
+      "p95": 26
+    },
+    "POST /api/announcements/ann_a784132c579d98c6/cancel": {
+      "count": 1,
+      "p50": 33.2,
+      "p95": 33.2
+    },
+    "POST /api/announcements/ann_bde211f0923741d4/cancel": {
+      "count": 1,
+      "p50": 57.5,
+      "p95": 57.5
+    },
+    "POST /api/announcements/ann_4995a60e4c42d8fc/cancel": {
+      "count": 1,
+      "p50": 57.4,
+      "p95": 57.4
+    },
+    "POST /api/announcements/ann_ca04c4ff33058557/cancel": {
+      "count": 1,
+      "p50": 45.4,
+      "p95": 45.4
+    },
+    "POST /api/announcements/ann_5465ea57643adf08/cancel": {
+      "count": 1,
+      "p50": 63.2,
+      "p95": 63.2
+    },
+    "POST /api/announcements/ann_71922ac496b7e671/cancel": {
+      "count": 1,
+      "p50": 31.5,
+      "p95": 31.5
+    },
+    "POST /api/announcements/ann_4c0612674db4c24e/cancel": {
+      "count": 1,
+      "p50": 68.1,
+      "p95": 68.1
+    },
+    "POST /api/announcements/ann_067473ccd0818525/cancel": {
+      "count": 1,
+      "p50": 80.4,
+      "p95": 80.4
+    },
+    "POST /api/announcements/ann_83e436a239dfb1f7/cancel": {
+      "count": 1,
+      "p50": 74.7,
+      "p95": 74.7
+    },
+    "POST /api/announcements/ann_46e1b91efe991f43/cancel": {
+      "count": 1,
+      "p50": 90.3,
+      "p95": 90.3
+    },
+    "POST /api/announcements/ann_9ea68eedea1d34f0/cancel": {
+      "count": 1,
+      "p50": 69.5,
+      "p95": 69.5
+    },
+    "POST /api/announcements/ann_e2ab557e359779b7/cancel": {
+      "count": 1,
+      "p50": 61.2,
+      "p95": 61.2
+    },
+    "POST /api/announcements/ann_d06e964fdee63fae/cancel": {
+      "count": 1,
+      "p50": 105.1,
+      "p95": 105.1
+    },
+    "POST /api/announcements/ann_8da7642238475431/cancel": {
+      "count": 1,
+      "p50": 59,
+      "p95": 59
+    },
+    "POST /api/announcements/ann_ba8d6ca8f24c24ee/cancel": {
+      "count": 1,
+      "p50": 65.2,
+      "p95": 65.2
+    },
+    "POST /api/announcements/ann_062efb218f2379d8/cancel": {
+      "count": 1,
+      "p50": 74,
+      "p95": 74
+    },
+    "POST /api/announcements/ann_a53148af430ec369/cancel": {
+      "count": 1,
+      "p50": 39.2,
+      "p95": 39.2
+    },
+    "POST /api/announcements/ann_ea30b3091ca8fdc2/cancel": {
+      "count": 1,
+      "p50": 36.6,
+      "p95": 36.6
+    },
+    "POST /api/announcements/ann_c17da1350da88173/cancel": {
+      "count": 1,
+      "p50": 30.7,
+      "p95": 30.7
+    },
+    "POST /api/announcements/ann_b39afecaf84dd770/cancel": {
+      "count": 1,
+      "p50": 90.4,
+      "p95": 90.4
+    },
+    "POST /api/announcements/ann_bfbb5c2e84c24699/cancel": {
+      "count": 1,
+      "p50": 90.1,
+      "p95": 90.1
+    },
+    "POST /api/announcements/ann_50802d7798a14c81/cancel": {
+      "count": 1,
+      "p50": 89.8,
+      "p95": 89.8
+    },
+    "POST /api/announcements/ann_20ef59e0427a6a8a/cancel": {
+      "count": 1,
+      "p50": 20.7,
+      "p95": 20.7
+    },
+    "POST /api/announcements/ann_45792a784c1b3027/cancel": {
+      "count": 1,
+      "p50": 40.7,
+      "p95": 40.7
+    },
+    "POST /api/announcements/ann_20a8134e8a61c373/cancel": {
+      "count": 1,
+      "p50": 77.9,
+      "p95": 77.9
+    },
+    "POST /api/announcements/ann_cc4ed73d17108582/cancel": {
+      "count": 1,
+      "p50": 73.1,
+      "p95": 73.1
+    },
+    "POST /api/announcements/ann_f665b3f0a40eea39/cancel": {
+      "count": 1,
+      "p50": 70.5,
+      "p95": 70.5
+    },
+    "POST /api/announcements/ann_0e99b3d6335d6c1c/cancel": {
+      "count": 1,
+      "p50": 72.4,
+      "p95": 72.4
+    },
+    "POST /api/announcements/ann_63671f7e391dc180/cancel": {
+      "count": 1,
+      "p50": 51.4,
+      "p95": 51.4
+    },
+    "POST /api/announcements/ann_5c9d5cb6953c427c/cancel": {
+      "count": 1,
+      "p50": 59.4,
+      "p95": 59.4
+    },
+    "POST /api/announcements/ann_c17a443894522ef2/cancel": {
+      "count": 1,
+      "p50": 48.8,
+      "p95": 48.8
+    },
+    "POST /api/announcements/ann_ac1a750d65daa0ac/cancel": {
+      "count": 1,
+      "p50": 48,
+      "p95": 48
+    },
+    "POST /api/announcements/ann_58587a26babcf146/cancel": {
+      "count": 1,
+      "p50": 57.1,
+      "p95": 57.1
+    },
+    "POST /api/announcements/ann_ca661f214b5e3e7b/cancel": {
+      "count": 1,
+      "p50": 46.6,
+      "p95": 46.6
+    },
+    "POST /api/announcements/ann_a73db9a5e25ebce5/cancel": {
+      "count": 1,
+      "p50": 34.1,
+      "p95": 34.1
+    },
+    "POST /api/announcements/ann_22d0de152cfe9e1e/cancel": {
+      "count": 1,
+      "p50": 59.8,
+      "p95": 59.8
+    },
+    "POST /api/announcements/ann_15bb3ed9673ad18e/cancel": {
+      "count": 1,
+      "p50": 39.7,
+      "p95": 39.7
+    },
+    "POST /api/announcements/ann_78d7b3df3d23bbf9/cancel": {
+      "count": 1,
+      "p50": 60.2,
+      "p95": 60.2
+    },
+    "POST /api/announcements/ann_3d6c437283f68303/cancel": {
+      "count": 1,
+      "p50": 33.2,
+      "p95": 33.2
+    },
+    "POST /api/announcements/ann_26aecc9dab0de72f/cancel": {
+      "count": 1,
+      "p50": 35.9,
+      "p95": 35.9
+    },
+    "POST /api/announcements/ann_3fa0047c2b6b1163/cancel": {
+      "count": 1,
+      "p50": 42.4,
+      "p95": 42.4
+    },
+    "POST /api/announcements/ann_c10c18aff5bcf92c/cancel": {
+      "count": 1,
+      "p50": 71.9,
+      "p95": 71.9
+    },
+    "POST /api/announcements/ann_340f799fedbb5520/cancel": {
+      "count": 1,
+      "p50": 64.3,
+      "p95": 64.3
+    },
+    "POST /api/announcements/ann_aa46539573e1500c/cancel": {
+      "count": 1,
+      "p50": 33.7,
+      "p95": 33.7
+    },
+    "POST /api/announcements/ann_41c8e89a8831213f/cancel": {
+      "count": 1,
+      "p50": 81.1,
+      "p95": 81.1
+    },
+    "POST /api/announcements/ann_de20de89465b34bf/cancel": {
+      "count": 1,
+      "p50": 56.6,
+      "p95": 56.6
+    },
+    "POST /api/announcements/ann_4991480d3c182736/cancel": {
+      "count": 1,
+      "p50": 34.8,
+      "p95": 34.8
+    },
+    "POST /api/announcements/ann_b9c6824e2f5ac60a/cancel": {
+      "count": 1,
+      "p50": 56.2,
+      "p95": 56.2
+    },
+    "POST /api/announcements/ann_92c1526c76b4e0ab/cancel": {
+      "count": 1,
+      "p50": 55.9,
+      "p95": 55.9
+    },
+    "POST /api/announcements/ann_7ba174d6be7be781/cancel": {
+      "count": 1,
+      "p50": 65.2,
+      "p95": 65.2
+    },
+    "POST /api/announcements/ann_d2a2aa618c6d02ee/cancel": {
+      "count": 1,
+      "p50": 82.1,
+      "p95": 82.1
+    },
+    "POST /api/announcements/ann_f4ab2c3670a308d1/cancel": {
+      "count": 1,
+      "p50": 81.9,
+      "p95": 81.9
+    },
+    "POST /api/announcements/ann_49742a826abec9de/cancel": {
+      "count": 1,
+      "p50": 77.5,
+      "p95": 77.5
+    },
+    "POST /api/announcements/ann_d66f1a547285f759/cancel": {
+      "count": 1,
+      "p50": 73.6,
+      "p95": 73.6
+    },
+    "POST /api/announcements/ann_3193111b2e3bf04c/cancel": {
+      "count": 1,
+      "p50": 42.7,
+      "p95": 42.7
+    },
+    "POST /api/announcements/ann_3d6334016ee0c861/cancel": {
+      "count": 1,
+      "p50": 46.2,
+      "p95": 46.2
+    },
+    "POST /api/announcements/ann_60c9ac288c564d30/cancel": {
+      "count": 1,
+      "p50": 53.2,
+      "p95": 53.2
+    },
+    "POST /api/announcements/ann_7852ae0b7006efd5/cancel": {
+      "count": 1,
+      "p50": 150.1,
+      "p95": 150.1
+    },
+    "POST /api/announcements/ann_c03c2bbf5fa2b589/cancel": {
+      "count": 1,
+      "p50": 43.6,
+      "p95": 43.6
+    },
+    "POST /api/announcements/ann_120d42eeb7e26ed5/cancel": {
+      "count": 1,
+      "p50": 17.8,
+      "p95": 17.8
+    },
+    "POST /api/announcements/ann_fd72326450c33a52/cancel": {
+      "count": 1,
+      "p50": 57.8,
+      "p95": 57.8
+    },
+    "POST /api/announcements/ann_87005db96ce89826/cancel": {
+      "count": 1,
+      "p50": 52.1,
+      "p95": 52.1
+    },
+    "POST /api/announcements/ann_9035b131a7795752/cancel": {
+      "count": 1,
+      "p50": 51.8,
+      "p95": 51.8
+    },
+    "POST /api/announcements/ann_87833a5f11e85aa7/cancel": {
+      "count": 1,
+      "p50": 69.3,
+      "p95": 69.3
+    },
+    "POST /api/announcements/ann_52d14f6ab6ff6a70/cancel": {
+      "count": 1,
+      "p50": 72.8,
+      "p95": 72.8
+    },
+    "POST /api/announcements/ann_2de3e945a0dd446f/cancel": {
+      "count": 1,
+      "p50": 109.2,
+      "p95": 109.2
+    },
+    "POST /api/announcements/ann_2027480c351daf77/cancel": {
+      "count": 1,
+      "p50": 50.4,
+      "p95": 50.4
+    },
+    "POST /api/announcements/ann_c8560bdd9f9c9ec4/cancel": {
+      "count": 1,
+      "p50": 54.8,
+      "p95": 54.8
+    },
+    "POST /api/announcements/ann_abc13b0a41778613/cancel": {
+      "count": 1,
+      "p50": 47.4,
+      "p95": 47.4
+    },
+    "POST /api/announcements/ann_b1f4fd7b93b6a03e/cancel": {
+      "count": 1,
+      "p50": 132.8,
+      "p95": 132.8
+    },
+    "POST /api/announcements/ann_94f3cc91cb90855d/cancel": {
+      "count": 1,
+      "p50": 123.6,
+      "p95": 123.6
+    },
+    "POST /api/announcements/ann_44230b3293815cd4/cancel": {
+      "count": 1,
+      "p50": 118.1,
+      "p95": 118.1
+    },
+    "POST /api/announcements/ann_f4ee6a08402449af/cancel": {
+      "count": 1,
+      "p50": 23.8,
+      "p95": 23.8
+    },
+    "POST /api/announcements/ann_eff28f61c5a09263/cancel": {
+      "count": 1,
+      "p50": 15.8,
+      "p95": 15.8
+    },
+    "POST /api/announcements/ann_13efcd8358e84574/cancel": {
+      "count": 1,
+      "p50": 21.1,
+      "p95": 21.1
+    },
+    "POST /api/announcements/ann_d00f6c9d523c6989/cancel": {
+      "count": 1,
+      "p50": 38,
+      "p95": 38
+    },
+    "POST /api/announcements/ann_1593c5b6c90bdd6b/cancel": {
+      "count": 1,
+      "p50": 34.6,
+      "p95": 34.6
+    },
+    "POST /api/announcements/ann_0e02e0aa24f6ae85/cancel": {
+      "count": 1,
+      "p50": 53.3,
+      "p95": 53.3
+    },
+    "POST /api/announcements/ann_c312eac91441a493/cancel": {
+      "count": 1,
+      "p50": 49.4,
+      "p95": 49.4
+    },
+    "POST /api/announcements/ann_9ba8397f17116d71/cancel": {
+      "count": 1,
+      "p50": 46.1,
+      "p95": 46.1
+    },
+    "POST /api/announcements/ann_bfa939592214b95f/cancel": {
+      "count": 1,
+      "p50": 64,
+      "p95": 64
+    },
+    "POST /api/announcements/ann_38fc8b53c6a7167f/cancel": {
+      "count": 1,
+      "p50": 68.5,
+      "p95": 68.5
+    },
+    "POST /api/announcements/ann_fa021f8d198dfc6b/cancel": {
+      "count": 1,
+      "p50": 34.3,
+      "p95": 34.3
+    },
+    "POST /api/announcements/ann_0450955f15f4534b/cancel": {
+      "count": 1,
+      "p50": 93.7,
+      "p95": 93.7
+    },
+    "POST /api/announcements/ann_882fb3d291122900/cancel": {
+      "count": 1,
+      "p50": 47.8,
+      "p95": 47.8
+    },
+    "POST /api/announcements/ann_fac01a4cd887dcd6/cancel": {
+      "count": 1,
+      "p50": 54.5,
+      "p95": 54.5
+    },
+    "POST /api/announcements/ann_1c774acfcafc9f64/cancel": {
+      "count": 1,
+      "p50": 53.2,
+      "p95": 53.2
+    },
+    "POST /api/announcements/ann_78a9ae7112882c79/cancel": {
+      "count": 1,
+      "p50": 91.9,
+      "p95": 91.9
+    },
+    "POST /api/announcements/ann_8a3a4e596ca568dc/cancel": {
+      "count": 1,
+      "p50": 79,
+      "p95": 79
+    },
+    "POST /api/announcements/ann_32c0abf6c040f79f/cancel": {
+      "count": 1,
+      "p50": 79.6,
+      "p95": 79.6
+    },
+    "POST /api/announcements/ann_bc79f31a3876f620/cancel": {
+      "count": 1,
+      "p50": 68.6,
+      "p95": 68.6
+    },
+    "POST /api/announcements/ann_d287d7587e8e6a99/cancel": {
+      "count": 1,
+      "p50": 57.2,
+      "p95": 57.2
+    },
+    "POST /api/announcements/ann_818b5c755c4fea4e/cancel": {
+      "count": 1,
+      "p50": 92.5,
+      "p95": 92.5
+    },
+    "POST /api/announcements/ann_b31fa8b65af24d53/cancel": {
+      "count": 1,
+      "p50": 94.3,
+      "p95": 94.3
+    },
+    "POST /api/announcements/ann_851d8b2f0ce5c851/cancel": {
+      "count": 1,
+      "p50": 29.1,
+      "p95": 29.1
+    },
+    "POST /api/announcements/ann_ea3ba1c78220d2ef/cancel": {
+      "count": 1,
+      "p50": 28.7,
+      "p95": 28.7
+    },
+    "POST /api/announcements/ann_66567b15f6dc8c55/cancel": {
+      "count": 1,
+      "p50": 59.4,
+      "p95": 59.4
+    },
+    "POST /api/announcements/ann_8ac80e6db45f531a/cancel": {
+      "count": 1,
+      "p50": 21.9,
+      "p95": 21.9
+    },
+    "POST /api/announcements/ann_6c649dcc79731098/cancel": {
+      "count": 1,
+      "p50": 39.7,
+      "p95": 39.7
+    },
+    "POST /api/announcements/ann_69b655a2c3a2de80/cancel": {
+      "count": 1,
+      "p50": 40.2,
+      "p95": 40.2
+    },
+    "POST /api/announcements/ann_7d01922d1db22181/cancel": {
+      "count": 1,
+      "p50": 36.1,
+      "p95": 36.1
+    },
+    "POST /api/announcements/ann_8a7165ff1e3c3410/cancel": {
+      "count": 1,
+      "p50": 19.4,
+      "p95": 19.4
+    },
+    "POST /api/announcements/ann_4a05630c280ab292/cancel": {
+      "count": 1,
+      "p50": 64.2,
+      "p95": 64.2
+    },
+    "POST /api/announcements/ann_f29010d5717fb944/cancel": {
+      "count": 1,
+      "p50": 90.5,
+      "p95": 90.5
+    },
+    "POST /api/announcements/ann_851a5288587f4e65/cancel": {
+      "count": 1,
+      "p50": 82.7,
+      "p95": 82.7
+    },
+    "POST /api/announcements/ann_4cdbe2e27efbba8e/cancel": {
+      "count": 1,
+      "p50": 82.9,
+      "p95": 82.9
+    },
+    "POST /api/announcements/ann_d92426ef384d57fe/cancel": {
+      "count": 1,
+      "p50": 75.1,
+      "p95": 75.1
+    },
+    "POST /api/announcements/ann_8fc15a63af02aa7d/cancel": {
+      "count": 1,
+      "p50": 76.8,
+      "p95": 76.8
+    },
+    "POST /api/announcements/ann_7384ab78e8164030/cancel": {
+      "count": 1,
+      "p50": 86.5,
+      "p95": 86.5
+    },
+    "POST /api/announcements/ann_1ed59653f8e32045/cancel": {
+      "count": 1,
+      "p50": 86.3,
+      "p95": 86.3
+    },
+    "POST /api/announcements/ann_71ee4132d142ea96/cancel": {
+      "count": 1,
+      "p50": 29.8,
+      "p95": 29.8
+    },
+    "POST /api/announcements/ann_af017e26c62ca2ad/cancel": {
+      "count": 1,
+      "p50": 25.1,
+      "p95": 25.1
+    },
+    "POST /api/announcements/ann_361dc39fa29f1d6d/cancel": {
+      "count": 1,
+      "p50": 35.3,
+      "p95": 35.3
+    },
+    "POST /api/announcements/ann_3063e45889b1c2e2/cancel": {
+      "count": 1,
+      "p50": 34.7,
+      "p95": 34.7
+    },
+    "POST /api/announcements/ann_46fa54a42448d0e5/cancel": {
+      "count": 1,
+      "p50": 35.7,
+      "p95": 35.7
+    },
+    "POST /api/announcements/ann_0fc331ad95e13f3a/cancel": {
+      "count": 1,
+      "p50": 82.8,
+      "p95": 82.8
+    },
+    "POST /api/announcements/ann_140c23d0da4a8491/cancel": {
+      "count": 1,
+      "p50": 61.5,
+      "p95": 61.5
+    },
+    "POST /api/announcements/ann_3567dd4ded7d280b/cancel": {
+      "count": 1,
+      "p50": 39.6,
+      "p95": 39.6
+    },
+    "POST /api/announcements/ann_dd06a3d334fccbb6/cancel": {
+      "count": 1,
+      "p50": 27.3,
+      "p95": 27.3
+    },
+    "POST /api/announcements/ann_55160ffa22f62d52/cancel": {
+      "count": 1,
+      "p50": 26.3,
+      "p95": 26.3
+    },
+    "POST /api/announcements/ann_226c20f18a659d2e/cancel": {
+      "count": 1,
+      "p50": 62.9,
+      "p95": 62.9
+    },
+    "POST /api/announcements/ann_a44e48953a3dde22/cancel": {
+      "count": 1,
+      "p50": 8.1,
+      "p95": 8.1
+    }
+  },
+  "note": "409 responses are expected under peak load (users competing for the same slot)."
+}

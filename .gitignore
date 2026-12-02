@@ -1,0 +1,23 @@
+# Secrets and local runtime state - never commit
+backend/.env
+backend/data/
+backend/logs/
+*.tmp
+
+# Node
+node_modules/
+
+# Flutter / Dart
+frontend/.dart_tool/
+frontend/build/
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+frontend/pubspec.lock
+frontend/.idea/
+frontend/*.iml
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

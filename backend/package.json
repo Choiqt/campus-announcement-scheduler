@@ -1,0 +1,21 @@
+{
+  "name": "campus-announcement-scheduler-api",
+  "version": "1.0.0",
+  "description": "Backend API for the Campus Announcement Scheduler (PFEBSIT 002, Weeks 13-18). Zero third-party dependencies: uses only Node.js built-ins.",
+  "private": true,
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=18.18"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "start": "node src/server.js",
+    "seed": "node scripts/seed.js",
+    "test": "node --test",
+    "loadtest": "node scripts/loadtest.js --profile ordinary",
+    "loadtest:peak": "node scripts/loadtest.js --profile peak",
+    "evidence": "node scripts/evidence.js",
+    "secret-scan": "node scripts/secret-scan.js"
+  },
+  "license": "UNLICENSED"
+}

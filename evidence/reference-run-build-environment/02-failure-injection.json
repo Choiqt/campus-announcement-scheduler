@@ -1,0 +1,2058 @@
+{
+  "summary": [
+    {
+      "mode": "normal",
+      "announcementId": "ann_5c4881ccb6d78226",
+      "finalStatus": "PUBLISHED",
+      "attempts": 1,
+      "lastError": null
+    },
+    {
+      "mode": "transient",
+      "announcementId": "ann_dd7d65b25ec69c4b",
+      "finalStatus": "PUBLISHED",
+      "attempts": 3,
+      "lastError": null
+    },
+    {
+      "mode": "permanent",
+      "announcementId": "ann_268e6f01ad9d7ada",
+      "finalStatus": "NEEDS_ACTION",
+      "attempts": 1,
+      "lastError": "Gateway rejected the announcement (422 CONTENT_REJECTED)."
+    },
+    {
+      "mode": "slow-success",
+      "announcementId": "ann_e0305e95c1118b82",
+      "finalStatus": "PUBLISHED",
+      "attempts": 2,
+      "lastError": null
+    }
+  ],
+  "manualRecovery": {
+    "retryStatus": 200,
+    "statusAfter": "PUBLISHED"
+  },
+  "expected": {
+    "normal": "PUBLISHED, 1 attempt",
+    "transient": "PUBLISHED, 3 attempts",
+    "permanent": "NEEDS_ACTION, 1 attempt, then PUBLISHED after manual retry",
+    "slow-success": "PUBLISHED once (duplicate suppressed)"
+  },
+  "transcript": [
+    {
+      "label": "login organizer1",
+      "at": "2026-11-29T15:18:19.625Z",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "body": {
+          "username": "organizer1",
+          "password": "[REDACTED]"
+        },
+        "auth": null
+      },
+      "response": {
+        "status": 200,
+        "correlationId": "req_3de1ff6af82fc319",
+        "body": {
+          "token": "[REDACTED]",
+          "expiresAt": "2026-11-29T17:18:19.000Z",
+          "user": {
+            "id": "usr_a41c47229adf4411",
+            "username": "organizer1",
+            "displayName": "Ana Dela Cruz (fictional)",
+            "role": "ORGANIZER",
+            "organization": "Computer Society (fictional)"
+          }
+        }
+      }
+    },
+    {
+      "label": "login approver1",
+      "at": "2026-11-29T15:18:19.713Z",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "body": {
+          "username": "approver1",
+          "password": "[REDACTED]"
+        },
+        "auth": null
+      },
+      "response": {
+        "status": 200,
+        "correlationId": "req_e993e5bb3882d9c7",
+        "body": {
+          "token": "[REDACTED]",
+          "expiresAt": "2026-11-29T17:18:19.000Z",
+          "user": {
+            "id": "usr_05083672c5582f01",
+            "username": "approver1",
+            "displayName": "OSA Reviewer (fictional)",
+            "role": "APPROVER",
+            "organization": "Office of Student Affairs"
+          }
+        }
+      }
+    },
+    {
+      "label": "login admin1",
+      "at": "2026-11-29T15:18:19.756Z",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "body": {
+          "username": "admin1",
+          "password": "[REDACTED]"
+        },
+        "auth": null
+      },
+      "response": {
+        "status": 200,
+        "correlationId": "req_5a4050156342fb3c",
+        "body": {
+          "token": "[REDACTED]",
+          "expiresAt": "2026-11-29T17:18:19.000Z",
+          "user": {
+            "id": "usr_b63a5f9f2a8109d0",
+            "username": "admin1",
+            "displayName": "IT Integration Admin (fictional)",
+            "role": "ADMIN",
+            "organization": "IT Office"
+          }
+        }
+      }
+    },
+    {
+      "label": "publish seeded approved items",
+      "at": "2026-11-29T15:18:19.801Z",
+      "request": {
+        "method": "POST",
+        "path": "/api/admin/jobs/run",
+        "body": {},
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 200,
+        "correlationId": "req_9e576393dfb2267c",
+        "body": {
+          "run": {
+            "id": "req_9e576393dfb2267c",
+            "trigger": "manual",
+            "actor": "admin1",
+            "startedAt": "2026-11-29T15:18:19.804Z",
+            "finishedAt": "2026-11-29T15:18:19.821Z",
+            "durationMs": 17,
+            "outcome": "OK",
+            "counts": {
+              "slotsCreated": 0,
+              "recovered": 0,
+              "expired": 0,
+              "missed": 0,
+              "published": 2,
+              "duplicates": 0,
+              "retriedOk": 0,
+              "needsAction": 0,
+              "deferred": 0,
+              "attempts": 2
+            },
+            "breaker": "CLOSED"
+          }
+        }
+      }
+    },
+    {
+      "label": "browse slots 2026-12-01",
+      "at": "2026-11-29T15:18:19.824Z",
+      "request": {
+        "method": "GET",
+        "path": "/api/slots?date=2026-12-01",
+        "body": null,
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 200,
+        "correlationId": "req_f61eb6348e3e0bc9",
+        "body": {
+          "date": "2026-12-01",
+          "items": [
+            {
+              "id": "email-bulletin-20261201-0800",
+              "channelId": "email-bulletin",
+              "campusDate": "2026-12-01",
+              "startsAt": "2026-12-01T00:00:00.000Z",
+              "endsAt": "2026-12-01T01:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "led-main-gate-20261201-0800",
+              "channelId": "led-main-gate",
+              "campusDate": "2026-12-01",
+              "startsAt": "2026-12-01T00:00:00.000Z",
+              "endsAt": "2026-12-01T01:00:00.000Z",
+              "status": "APPROVED",
+              "announcementId": "ann_28bd6bc64a2286f7",
+              "bookable": false,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "pa-system-20261201-0800",
+              "channelId": "pa-system",
+              "campusDate": "2026-12-01",
+              "startsAt": "2026-12-01T00:00:00.000Z",
+              "endsAt": "2026-12-01T01:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "web-banner-20261201-0800",
+              "channelId": "web-banner",
+              "campusDate": "2026-12-01",
+              "startsAt": "2026-12-01T00:00:00.000Z",
+              "endsAt": "2026-12-01T01:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "email-bulletin-20261201-1000",
+              "channelId": "email-bulletin",
+              "campusDate": "2026-12-01",
+              "startsAt": "2026-12-01T02:00:00.000Z",
+              "endsAt": "2026-12-01T03:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "led-main-gate-20261201-1000",
+              "channelId": "led-main-gate",
+              "campusDate": "2026-12-01",
+              "startsAt": "2026-12-01T02:00:00.000Z",
+              "endsAt": "2026-12-01T03:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "pa-system-20261201-1000",
+              "channelId": "pa-system",
+              "campusDate": "2026-12-01",
+              "startsAt": "2026-12-01T02:00:00.000Z",
+              "endsAt": "2026-12-01T03:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "web-banner-20261201-1000",
+              "channelId": "web-banner",
+              "campusDate": "2026-12-01",
+              "startsAt": "2026-12-01T02:00:00.000Z",
+              "endsAt": "2026-12-01T03:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "email-bulletin-20261201-1300",
+              "channelId": "email-bulletin",
+              "campusDate": "2026-12-01",
+              "startsAt": "2026-12-01T05:00:00.000Z",
+              "endsAt": "2026-12-01T06:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "led-main-gate-20261201-1300",
+              "channelId": "led-main-gate",
+              "campusDate": "2026-12-01",
+              "startsAt": "2026-12-01T05:00:00.000Z",
+              "endsAt": "2026-12-01T06:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "pa-system-20261201-1300",
+              "channelId": "pa-system",
+              "campusDate": "2026-12-01",
+              "startsAt": "2026-12-01T05:00:00.000Z",
+              "endsAt": "2026-12-01T06:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "web-banner-20261201-1300",
+              "channelId": "web-banner",
+              "campusDate": "2026-12-01",
+              "startsAt": "2026-12-01T05:00:00.000Z",
+              "endsAt": "2026-12-01T06:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "email-bulletin-20261201-1500",
+              "channelId": "email-bulletin",
+              "campusDate": "2026-12-01",
+              "startsAt": "2026-12-01T07:00:00.000Z",
+              "endsAt": "2026-12-01T08:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "led-main-gate-20261201-1500",
+              "channelId": "led-main-gate",
+              "campusDate": "2026-12-01",
+              "startsAt": "2026-12-01T07:00:00.000Z",
+              "endsAt": "2026-12-01T08:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "pa-system-20261201-1500",
+              "channelId": "pa-system",
+              "campusDate": "2026-12-01",
+              "startsAt": "2026-12-01T07:00:00.000Z",
+              "endsAt": "2026-12-01T08:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "web-banner-20261201-1500",
+              "channelId": "web-banner",
+              "campusDate": "2026-12-01",
+              "startsAt": "2026-12-01T07:00:00.000Z",
+              "endsAt": "2026-12-01T08:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            }
+          ],
+          "minLeadHours": 2
+        }
+      }
+    },
+    {
+      "label": "browse slots 2026-12-02",
+      "at": "2026-11-29T15:18:19.827Z",
+      "request": {
+        "method": "GET",
+        "path": "/api/slots?date=2026-12-02",
+        "body": null,
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 200,
+        "correlationId": "req_12860b0b087c6984",
+        "body": {
+          "date": "2026-12-02",
+          "items": [
+            {
+              "id": "email-bulletin-20261202-0800",
+              "channelId": "email-bulletin",
+              "campusDate": "2026-12-02",
+              "startsAt": "2026-12-02T00:00:00.000Z",
+              "endsAt": "2026-12-02T01:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "led-main-gate-20261202-0800",
+              "channelId": "led-main-gate",
+              "campusDate": "2026-12-02",
+              "startsAt": "2026-12-02T00:00:00.000Z",
+              "endsAt": "2026-12-02T01:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "pa-system-20261202-0800",
+              "channelId": "pa-system",
+              "campusDate": "2026-12-02",
+              "startsAt": "2026-12-02T00:00:00.000Z",
+              "endsAt": "2026-12-02T01:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "web-banner-20261202-0800",
+              "channelId": "web-banner",
+              "campusDate": "2026-12-02",
+              "startsAt": "2026-12-02T00:00:00.000Z",
+              "endsAt": "2026-12-02T01:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "email-bulletin-20261202-1000",
+              "channelId": "email-bulletin",
+              "campusDate": "2026-12-02",
+              "startsAt": "2026-12-02T02:00:00.000Z",
+              "endsAt": "2026-12-02T03:00:00.000Z",
+              "status": "APPROVED",
+              "announcementId": "ann_7b77b8eef61783e9",
+              "bookable": false,
+              "mine": true,
+              "announcement": {
+                "id": "ann_7b77b8eef61783e9",
+                "title": "IT Week Hackathon Registration",
+                "status": "PUBLISHED",
+                "organizerName": "Ana Dela Cruz (fictional)"
+              }
+            },
+            {
+              "id": "led-main-gate-20261202-1000",
+              "channelId": "led-main-gate",
+              "campusDate": "2026-12-02",
+              "startsAt": "2026-12-02T02:00:00.000Z",
+              "endsAt": "2026-12-02T03:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "pa-system-20261202-1000",
+              "channelId": "pa-system",
+              "campusDate": "2026-12-02",
+              "startsAt": "2026-12-02T02:00:00.000Z",
+              "endsAt": "2026-12-02T03:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "web-banner-20261202-1000",
+              "channelId": "web-banner",
+              "campusDate": "2026-12-02",
+              "startsAt": "2026-12-02T02:00:00.000Z",
+              "endsAt": "2026-12-02T03:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "email-bulletin-20261202-1300",
+              "channelId": "email-bulletin",
+              "campusDate": "2026-12-02",
+              "startsAt": "2026-12-02T05:00:00.000Z",
+              "endsAt": "2026-12-02T06:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "led-main-gate-20261202-1300",
+              "channelId": "led-main-gate",
+              "campusDate": "2026-12-02",
+              "startsAt": "2026-12-02T05:00:00.000Z",
+              "endsAt": "2026-12-02T06:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "pa-system-20261202-1300",
+              "channelId": "pa-system",
+              "campusDate": "2026-12-02",
+              "startsAt": "2026-12-02T05:00:00.000Z",
+              "endsAt": "2026-12-02T06:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "web-banner-20261202-1300",
+              "channelId": "web-banner",
+              "campusDate": "2026-12-02",
+              "startsAt": "2026-12-02T05:00:00.000Z",
+              "endsAt": "2026-12-02T06:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "email-bulletin-20261202-1500",
+              "channelId": "email-bulletin",
+              "campusDate": "2026-12-02",
+              "startsAt": "2026-12-02T07:00:00.000Z",
+              "endsAt": "2026-12-02T08:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "led-main-gate-20261202-1500",
+              "channelId": "led-main-gate",
+              "campusDate": "2026-12-02",
+              "startsAt": "2026-12-02T07:00:00.000Z",
+              "endsAt": "2026-12-02T08:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "pa-system-20261202-1500",
+              "channelId": "pa-system",
+              "campusDate": "2026-12-02",
+              "startsAt": "2026-12-02T07:00:00.000Z",
+              "endsAt": "2026-12-02T08:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "web-banner-20261202-1500",
+              "channelId": "web-banner",
+              "campusDate": "2026-12-02",
+              "startsAt": "2026-12-02T07:00:00.000Z",
+              "endsAt": "2026-12-02T08:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            }
+          ],
+          "minLeadHours": 2
+        }
+      }
+    },
+    {
+      "label": "browse slots 2026-12-03",
+      "at": "2026-11-29T15:18:19.829Z",
+      "request": {
+        "method": "GET",
+        "path": "/api/slots?date=2026-12-03",
+        "body": null,
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 200,
+        "correlationId": "req_c86736400159b7ad",
+        "body": {
+          "date": "2026-12-03",
+          "items": [
+            {
+              "id": "email-bulletin-20261203-0800",
+              "channelId": "email-bulletin",
+              "campusDate": "2026-12-03",
+              "startsAt": "2026-12-03T00:00:00.000Z",
+              "endsAt": "2026-12-03T01:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "led-main-gate-20261203-0800",
+              "channelId": "led-main-gate",
+              "campusDate": "2026-12-03",
+              "startsAt": "2026-12-03T00:00:00.000Z",
+              "endsAt": "2026-12-03T01:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "pa-system-20261203-0800",
+              "channelId": "pa-system",
+              "campusDate": "2026-12-03",
+              "startsAt": "2026-12-03T00:00:00.000Z",
+              "endsAt": "2026-12-03T01:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "web-banner-20261203-0800",
+              "channelId": "web-banner",
+              "campusDate": "2026-12-03",
+              "startsAt": "2026-12-03T00:00:00.000Z",
+              "endsAt": "2026-12-03T01:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "email-bulletin-20261203-1000",
+              "channelId": "email-bulletin",
+              "campusDate": "2026-12-03",
+              "startsAt": "2026-12-03T02:00:00.000Z",
+              "endsAt": "2026-12-03T03:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "led-main-gate-20261203-1000",
+              "channelId": "led-main-gate",
+              "campusDate": "2026-12-03",
+              "startsAt": "2026-12-03T02:00:00.000Z",
+              "endsAt": "2026-12-03T03:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "pa-system-20261203-1000",
+              "channelId": "pa-system",
+              "campusDate": "2026-12-03",
+              "startsAt": "2026-12-03T02:00:00.000Z",
+              "endsAt": "2026-12-03T03:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "web-banner-20261203-1000",
+              "channelId": "web-banner",
+              "campusDate": "2026-12-03",
+              "startsAt": "2026-12-03T02:00:00.000Z",
+              "endsAt": "2026-12-03T03:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "email-bulletin-20261203-1300",
+              "channelId": "email-bulletin",
+              "campusDate": "2026-12-03",
+              "startsAt": "2026-12-03T05:00:00.000Z",
+              "endsAt": "2026-12-03T06:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "led-main-gate-20261203-1300",
+              "channelId": "led-main-gate",
+              "campusDate": "2026-12-03",
+              "startsAt": "2026-12-03T05:00:00.000Z",
+              "endsAt": "2026-12-03T06:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "pa-system-20261203-1300",
+              "channelId": "pa-system",
+              "campusDate": "2026-12-03",
+              "startsAt": "2026-12-03T05:00:00.000Z",
+              "endsAt": "2026-12-03T06:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "web-banner-20261203-1300",
+              "channelId": "web-banner",
+              "campusDate": "2026-12-03",
+              "startsAt": "2026-12-03T05:00:00.000Z",
+              "endsAt": "2026-12-03T06:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "email-bulletin-20261203-1500",
+              "channelId": "email-bulletin",
+              "campusDate": "2026-12-03",
+              "startsAt": "2026-12-03T07:00:00.000Z",
+              "endsAt": "2026-12-03T08:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "led-main-gate-20261203-1500",
+              "channelId": "led-main-gate",
+              "campusDate": "2026-12-03",
+              "startsAt": "2026-12-03T07:00:00.000Z",
+              "endsAt": "2026-12-03T08:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "pa-system-20261203-1500",
+              "channelId": "pa-system",
+              "campusDate": "2026-12-03",
+              "startsAt": "2026-12-03T07:00:00.000Z",
+              "endsAt": "2026-12-03T08:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "web-banner-20261203-1500",
+              "channelId": "web-banner",
+              "campusDate": "2026-12-03",
+              "startsAt": "2026-12-03T07:00:00.000Z",
+              "endsAt": "2026-12-03T08:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            }
+          ],
+          "minLeadHours": 2
+        }
+      }
+    },
+    {
+      "label": "browse slots 2026-12-04",
+      "at": "2026-11-29T15:18:19.831Z",
+      "request": {
+        "method": "GET",
+        "path": "/api/slots?date=2026-12-04",
+        "body": null,
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 200,
+        "correlationId": "req_6a130b4ecf633874",
+        "body": {
+          "date": "2026-12-04",
+          "items": [
+            {
+              "id": "email-bulletin-20261204-0800",
+              "channelId": "email-bulletin",
+              "campusDate": "2026-12-04",
+              "startsAt": "2026-12-04T00:00:00.000Z",
+              "endsAt": "2026-12-04T01:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "led-main-gate-20261204-0800",
+              "channelId": "led-main-gate",
+              "campusDate": "2026-12-04",
+              "startsAt": "2026-12-04T00:00:00.000Z",
+              "endsAt": "2026-12-04T01:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "pa-system-20261204-0800",
+              "channelId": "pa-system",
+              "campusDate": "2026-12-04",
+              "startsAt": "2026-12-04T00:00:00.000Z",
+              "endsAt": "2026-12-04T01:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "web-banner-20261204-0800",
+              "channelId": "web-banner",
+              "campusDate": "2026-12-04",
+              "startsAt": "2026-12-04T00:00:00.000Z",
+              "endsAt": "2026-12-04T01:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "email-bulletin-20261204-1000",
+              "channelId": "email-bulletin",
+              "campusDate": "2026-12-04",
+              "startsAt": "2026-12-04T02:00:00.000Z",
+              "endsAt": "2026-12-04T03:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "led-main-gate-20261204-1000",
+              "channelId": "led-main-gate",
+              "campusDate": "2026-12-04",
+              "startsAt": "2026-12-04T02:00:00.000Z",
+              "endsAt": "2026-12-04T03:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "pa-system-20261204-1000",
+              "channelId": "pa-system",
+              "campusDate": "2026-12-04",
+              "startsAt": "2026-12-04T02:00:00.000Z",
+              "endsAt": "2026-12-04T03:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "web-banner-20261204-1000",
+              "channelId": "web-banner",
+              "campusDate": "2026-12-04",
+              "startsAt": "2026-12-04T02:00:00.000Z",
+              "endsAt": "2026-12-04T03:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "email-bulletin-20261204-1300",
+              "channelId": "email-bulletin",
+              "campusDate": "2026-12-04",
+              "startsAt": "2026-12-04T05:00:00.000Z",
+              "endsAt": "2026-12-04T06:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "led-main-gate-20261204-1300",
+              "channelId": "led-main-gate",
+              "campusDate": "2026-12-04",
+              "startsAt": "2026-12-04T05:00:00.000Z",
+              "endsAt": "2026-12-04T06:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "pa-system-20261204-1300",
+              "channelId": "pa-system",
+              "campusDate": "2026-12-04",
+              "startsAt": "2026-12-04T05:00:00.000Z",
+              "endsAt": "2026-12-04T06:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "web-banner-20261204-1300",
+              "channelId": "web-banner",
+              "campusDate": "2026-12-04",
+              "startsAt": "2026-12-04T05:00:00.000Z",
+              "endsAt": "2026-12-04T06:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "email-bulletin-20261204-1500",
+              "channelId": "email-bulletin",
+              "campusDate": "2026-12-04",
+              "startsAt": "2026-12-04T07:00:00.000Z",
+              "endsAt": "2026-12-04T08:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "led-main-gate-20261204-1500",
+              "channelId": "led-main-gate",
+              "campusDate": "2026-12-04",
+              "startsAt": "2026-12-04T07:00:00.000Z",
+              "endsAt": "2026-12-04T08:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "pa-system-20261204-1500",
+              "channelId": "pa-system",
+              "campusDate": "2026-12-04",
+              "startsAt": "2026-12-04T07:00:00.000Z",
+              "endsAt": "2026-12-04T08:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            },
+            {
+              "id": "web-banner-20261204-1500",
+              "channelId": "web-banner",
+              "campusDate": "2026-12-04",
+              "startsAt": "2026-12-04T07:00:00.000Z",
+              "endsAt": "2026-12-04T08:00:00.000Z",
+              "status": "AVAILABLE",
+              "announcementId": null,
+              "bookable": true,
+              "mine": false,
+              "announcement": null
+            }
+          ],
+          "minLeadHours": 2
+        }
+      }
+    },
+    {
+      "label": "gateway mode -> normal",
+      "at": "2026-11-29T15:18:19.833Z",
+      "request": {
+        "method": "PUT",
+        "path": "/api/admin/gateway/mode",
+        "body": {
+          "name": "normal",
+          "failCount": 2,
+          "delayMs": 1500
+        },
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 200,
+        "correlationId": "req_e325a62057b92cad",
+        "body": {
+          "mode": {
+            "name": "normal",
+            "failCount": 2,
+            "delayMs": 1500
+          }
+        }
+      }
+    },
+    {
+      "label": "submit \"Evidence: normal publish\"",
+      "at": "2026-11-29T15:18:19.838Z",
+      "request": {
+        "method": "POST",
+        "path": "/api/announcements",
+        "body": {
+          "slotId": "email-bulletin-20261201-0800",
+          "title": "Evidence: normal publish",
+          "body": "Evidence-run announcement with fictional content for the lab.",
+          "audience": "STUDENTS",
+          "category": "EVENT",
+          "contactEmail": "[REDACTED - fictional]"
+        },
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 201,
+        "correlationId": "req_5a45ead4ced199cd",
+        "body": {
+          "item": {
+            "id": "ann_5c4881ccb6d78226",
+            "organizerId": "usr_a41c47229adf4411",
+            "organizerName": "Ana Dela Cruz (fictional)",
+            "organization": "Computer Society (fictional)",
+            "slotId": "email-bulletin-20261201-0800",
+            "channelId": "email-bulletin",
+            "startsAt": "2026-12-01T00:00:00.000Z",
+            "title": "Evidence: normal publish",
+            "body": "Evidence-run announcement with fictional content for the lab.",
+            "audience": "STUDENTS",
+            "category": "EVENT",
+            "sensitive": false,
+            "status": "PENDING_REVIEW",
+            "review": null,
+            "publish": {
+              "attempts": 0,
+              "runs": 0,
+              "lastError": null,
+              "publishedAt": null,
+              "gatewayRef": null,
+              "leaseUntil": null
+            },
+            "createdAt": "2026-11-29T15:18:19.841Z",
+            "updatedAt": "2026-11-29T15:18:19.841Z",
+            "version": 1,
+            "channelName": "Email Bulletin",
+            "hasContact": true
+          }
+        }
+      }
+    },
+    {
+      "label": "approve",
+      "at": "2026-11-29T15:18:19.844Z",
+      "request": {
+        "method": "POST",
+        "path": "/api/announcements/ann_5c4881ccb6d78226/approve",
+        "body": {
+          "note": "Evidence run"
+        },
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 200,
+        "correlationId": "req_0928cc8cf61177e8",
+        "body": {
+          "item": {
+            "id": "ann_5c4881ccb6d78226",
+            "organizerId": "usr_a41c47229adf4411",
+            "organizerName": "Ana Dela Cruz (fictional)",
+            "organization": "Computer Society (fictional)",
+            "slotId": "email-bulletin-20261201-0800",
+            "channelId": "email-bulletin",
+            "startsAt": "2026-12-01T00:00:00.000Z",
+            "title": "Evidence: normal publish",
+            "body": "Evidence-run announcement with fictional content for the lab.",
+            "audience": "STUDENTS",
+            "category": "EVENT",
+            "sensitive": false,
+            "status": "APPROVED",
+            "review": {
+              "decision": "APPROVED",
+              "by": "approver1",
+              "byName": "OSA Reviewer (fictional)",
+              "at": "2026-11-29T15:18:19.846Z",
+              "note": "Evidence run"
+            },
+            "publish": {
+              "attempts": 0,
+              "runs": 0,
+              "lastError": null,
+              "publishedAt": null,
+              "gatewayRef": null,
+              "leaseUntil": null
+            },
+            "createdAt": "2026-11-29T15:18:19.841Z",
+            "updatedAt": "2026-11-29T15:18:19.846Z",
+            "version": 2,
+            "channelName": "Email Bulletin",
+            "hasContact": true
+          }
+        }
+      }
+    },
+    {
+      "label": "run publish job",
+      "at": "2026-11-29T15:18:19.848Z",
+      "request": {
+        "method": "POST",
+        "path": "/api/admin/jobs/run",
+        "body": {},
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 200,
+        "correlationId": "req_796823ae8029cf58",
+        "body": {
+          "run": {
+            "id": "req_796823ae8029cf58",
+            "trigger": "manual",
+            "actor": "admin1",
+            "startedAt": "2026-11-29T15:18:19.849Z",
+            "finishedAt": "2026-11-29T15:18:19.854Z",
+            "durationMs": 5,
+            "outcome": "OK",
+            "counts": {
+              "slotsCreated": 0,
+              "recovered": 0,
+              "expired": 0,
+              "missed": 0,
+              "published": 1,
+              "duplicates": 0,
+              "retriedOk": 0,
+              "needsAction": 0,
+              "deferred": 0,
+              "attempts": 1
+            },
+            "breaker": "CLOSED"
+          }
+        }
+      }
+    },
+    {
+      "label": "final state",
+      "at": "2026-11-29T15:18:19.857Z",
+      "request": {
+        "method": "GET",
+        "path": "/api/announcements/ann_5c4881ccb6d78226",
+        "body": null,
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 200,
+        "correlationId": "req_2e957b878b3409cf",
+        "body": {
+          "item": {
+            "id": "ann_5c4881ccb6d78226",
+            "organizerId": "usr_a41c47229adf4411",
+            "organizerName": "Ana Dela Cruz (fictional)",
+            "organization": "Computer Society (fictional)",
+            "slotId": "email-bulletin-20261201-0800",
+            "channelId": "email-bulletin",
+            "startsAt": "2026-12-01T00:00:00.000Z",
+            "title": "Evidence: normal publish",
+            "body": "Evidence-run announcement with fictional content for the lab.",
+            "audience": "STUDENTS",
+            "category": "EVENT",
+            "sensitive": false,
+            "status": "PUBLISHED",
+            "review": {
+              "decision": "APPROVED",
+              "by": "approver1",
+              "byName": "OSA Reviewer (fictional)",
+              "at": "2026-11-29T15:18:19.846Z",
+              "note": "Evidence run"
+            },
+            "publish": {
+              "attempts": 1,
+              "runs": 1,
+              "lastError": null,
+              "publishedAt": "2026-11-29T15:18:19.853Z",
+              "gatewayRef": "disp_08354eec2d733665",
+              "leaseUntil": null
+            },
+            "createdAt": "2026-11-29T15:18:19.841Z",
+            "updatedAt": "2026-11-29T15:18:19.853Z",
+            "version": 2,
+            "channelName": "Email Bulletin",
+            "hasContact": true
+          }
+        }
+      }
+    },
+    {
+      "label": "gateway mode -> transient",
+      "at": "2026-11-29T15:18:19.858Z",
+      "request": {
+        "method": "PUT",
+        "path": "/api/admin/gateway/mode",
+        "body": {
+          "name": "transient",
+          "failCount": 2,
+          "delayMs": 1500
+        },
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 200,
+        "correlationId": "req_f4ed2462680119ec",
+        "body": {
+          "mode": {
+            "name": "transient",
+            "failCount": 2,
+            "delayMs": 1500
+          }
+        }
+      }
+    },
+    {
+      "label": "submit \"Evidence: transient failure\"",
+      "at": "2026-11-29T15:18:19.861Z",
+      "request": {
+        "method": "POST",
+        "path": "/api/announcements",
+        "body": {
+          "slotId": "pa-system-20261201-0800",
+          "title": "Evidence: transient failure",
+          "body": "Evidence-run announcement with fictional content for the lab.",
+          "audience": "STUDENTS",
+          "category": "EVENT",
+          "contactEmail": "[REDACTED - fictional]"
+        },
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 201,
+        "correlationId": "req_f7eb0f1d6778a570",
+        "body": {
+          "item": {
+            "id": "ann_dd7d65b25ec69c4b",
+            "organizerId": "usr_a41c47229adf4411",
+            "organizerName": "Ana Dela Cruz (fictional)",
+            "organization": "Computer Society (fictional)",
+            "slotId": "pa-system-20261201-0800",
+            "channelId": "pa-system",
+            "startsAt": "2026-12-01T00:00:00.000Z",
+            "title": "Evidence: transient failure",
+            "body": "Evidence-run announcement with fictional content for the lab.",
+            "audience": "STUDENTS",
+            "category": "EVENT",
+            "sensitive": false,
+            "status": "PENDING_REVIEW",
+            "review": null,
+            "publish": {
+              "attempts": 0,
+              "runs": 0,
+              "lastError": null,
+              "publishedAt": null,
+              "gatewayRef": null,
+              "leaseUntil": null
+            },
+            "createdAt": "2026-11-29T15:18:19.863Z",
+            "updatedAt": "2026-11-29T15:18:19.863Z",
+            "version": 1,
+            "channelName": "PA System Broadcast",
+            "hasContact": true
+          }
+        }
+      }
+    },
+    {
+      "label": "approve",
+      "at": "2026-11-29T15:18:19.865Z",
+      "request": {
+        "method": "POST",
+        "path": "/api/announcements/ann_dd7d65b25ec69c4b/approve",
+        "body": {
+          "note": "Evidence run"
+        },
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 200,
+        "correlationId": "req_5382bed55eb40656",
+        "body": {
+          "item": {
+            "id": "ann_dd7d65b25ec69c4b",
+            "organizerId": "usr_a41c47229adf4411",
+            "organizerName": "Ana Dela Cruz (fictional)",
+            "organization": "Computer Society (fictional)",
+            "slotId": "pa-system-20261201-0800",
+            "channelId": "pa-system",
+            "startsAt": "2026-12-01T00:00:00.000Z",
+            "title": "Evidence: transient failure",
+            "body": "Evidence-run announcement with fictional content for the lab.",
+            "audience": "STUDENTS",
+            "category": "EVENT",
+            "sensitive": false,
+            "status": "APPROVED",
+            "review": {
+              "decision": "APPROVED",
+              "by": "approver1",
+              "byName": "OSA Reviewer (fictional)",
+              "at": "2026-11-29T15:18:19.866Z",
+              "note": "Evidence run"
+            },
+            "publish": {
+              "attempts": 0,
+              "runs": 0,
+              "lastError": null,
+              "publishedAt": null,
+              "gatewayRef": null,
+              "leaseUntil": null
+            },
+            "createdAt": "2026-11-29T15:18:19.863Z",
+            "updatedAt": "2026-11-29T15:18:19.866Z",
+            "version": 2,
+            "channelName": "PA System Broadcast",
+            "hasContact": true
+          }
+        }
+      }
+    },
+    {
+      "label": "run publish job",
+      "at": "2026-11-29T15:18:19.867Z",
+      "request": {
+        "method": "POST",
+        "path": "/api/admin/jobs/run",
+        "body": {},
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 200,
+        "correlationId": "req_7c8f0837e6c60d9a",
+        "body": {
+          "run": {
+            "id": "req_7c8f0837e6c60d9a",
+            "trigger": "manual",
+            "actor": "admin1",
+            "startedAt": "2026-11-29T15:18:19.868Z",
+            "finishedAt": "2026-11-29T15:18:20.482Z",
+            "durationMs": 614,
+            "outcome": "OK",
+            "counts": {
+              "slotsCreated": 0,
+              "recovered": 0,
+              "expired": 0,
+              "missed": 0,
+              "published": 1,
+              "duplicates": 0,
+              "retriedOk": 1,
+              "needsAction": 0,
+              "deferred": 0,
+              "attempts": 3
+            },
+            "breaker": "CLOSED"
+          }
+        }
+      }
+    },
+    {
+      "label": "final state",
+      "at": "2026-11-29T15:18:20.484Z",
+      "request": {
+        "method": "GET",
+        "path": "/api/announcements/ann_dd7d65b25ec69c4b",
+        "body": null,
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 200,
+        "correlationId": "req_200afdd90b3242f4",
+        "body": {
+          "item": {
+            "id": "ann_dd7d65b25ec69c4b",
+            "organizerId": "usr_a41c47229adf4411",
+            "organizerName": "Ana Dela Cruz (fictional)",
+            "organization": "Computer Society (fictional)",
+            "slotId": "pa-system-20261201-0800",
+            "channelId": "pa-system",
+            "startsAt": "2026-12-01T00:00:00.000Z",
+            "title": "Evidence: transient failure",
+            "body": "Evidence-run announcement with fictional content for the lab.",
+            "audience": "STUDENTS",
+            "category": "EVENT",
+            "sensitive": false,
+            "status": "PUBLISHED",
+            "review": {
+              "decision": "APPROVED",
+              "by": "approver1",
+              "byName": "OSA Reviewer (fictional)",
+              "at": "2026-11-29T15:18:19.866Z",
+              "note": "Evidence run"
+            },
+            "publish": {
+              "attempts": 3,
+              "runs": 1,
+              "lastError": null,
+              "publishedAt": "2026-11-29T15:18:20.481Z",
+              "gatewayRef": "disp_12b4046da36f05f6",
+              "leaseUntil": null
+            },
+            "createdAt": "2026-11-29T15:18:19.863Z",
+            "updatedAt": "2026-11-29T15:18:20.481Z",
+            "version": 2,
+            "channelName": "PA System Broadcast",
+            "hasContact": true
+          }
+        }
+      }
+    },
+    {
+      "label": "gateway mode -> permanent",
+      "at": "2026-11-29T15:18:20.485Z",
+      "request": {
+        "method": "PUT",
+        "path": "/api/admin/gateway/mode",
+        "body": {
+          "name": "permanent",
+          "failCount": 2,
+          "delayMs": 1500
+        },
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 200,
+        "correlationId": "req_cbc27b146b75ee71",
+        "body": {
+          "mode": {
+            "name": "permanent",
+            "failCount": 2,
+            "delayMs": 1500
+          }
+        }
+      }
+    },
+    {
+      "label": "submit \"Evidence: permanent failure\"",
+      "at": "2026-11-29T15:18:20.488Z",
+      "request": {
+        "method": "POST",
+        "path": "/api/announcements",
+        "body": {
+          "slotId": "web-banner-20261201-0800",
+          "title": "Evidence: permanent failure",
+          "body": "Evidence-run announcement with fictional content for the lab.",
+          "audience": "STUDENTS",
+          "category": "EVENT",
+          "contactEmail": "[REDACTED - fictional]"
+        },
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 201,
+        "correlationId": "req_d5de5438dc432f87",
+        "body": {
+          "item": {
+            "id": "ann_268e6f01ad9d7ada",
+            "organizerId": "usr_a41c47229adf4411",
+            "organizerName": "Ana Dela Cruz (fictional)",
+            "organization": "Computer Society (fictional)",
+            "slotId": "web-banner-20261201-0800",
+            "channelId": "web-banner",
+            "startsAt": "2026-12-01T00:00:00.000Z",
+            "title": "Evidence: permanent failure",
+            "body": "Evidence-run announcement with fictional content for the lab.",
+            "audience": "STUDENTS",
+            "category": "EVENT",
+            "sensitive": false,
+            "status": "PENDING_REVIEW",
+            "review": null,
+            "publish": {
+              "attempts": 0,
+              "runs": 0,
+              "lastError": null,
+              "publishedAt": null,
+              "gatewayRef": null,
+              "leaseUntil": null
+            },
+            "createdAt": "2026-11-29T15:18:20.489Z",
+            "updatedAt": "2026-11-29T15:18:20.489Z",
+            "version": 1,
+            "channelName": "Campus Website Banner",
+            "hasContact": true
+          }
+        }
+      }
+    },
+    {
+      "label": "approve",
+      "at": "2026-11-29T15:18:20.490Z",
+      "request": {
+        "method": "POST",
+        "path": "/api/announcements/ann_268e6f01ad9d7ada/approve",
+        "body": {
+          "note": "Evidence run"
+        },
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 200,
+        "correlationId": "req_40ec897d718a82ef",
+        "body": {
+          "item": {
+            "id": "ann_268e6f01ad9d7ada",
+            "organizerId": "usr_a41c47229adf4411",
+            "organizerName": "Ana Dela Cruz (fictional)",
+            "organization": "Computer Society (fictional)",
+            "slotId": "web-banner-20261201-0800",
+            "channelId": "web-banner",
+            "startsAt": "2026-12-01T00:00:00.000Z",
+            "title": "Evidence: permanent failure",
+            "body": "Evidence-run announcement with fictional content for the lab.",
+            "audience": "STUDENTS",
+            "category": "EVENT",
+            "sensitive": false,
+            "status": "APPROVED",
+            "review": {
+              "decision": "APPROVED",
+              "by": "approver1",
+              "byName": "OSA Reviewer (fictional)",
+              "at": "2026-11-29T15:18:20.492Z",
+              "note": "Evidence run"
+            },
+            "publish": {
+              "attempts": 0,
+              "runs": 0,
+              "lastError": null,
+              "publishedAt": null,
+              "gatewayRef": null,
+              "leaseUntil": null
+            },
+            "createdAt": "2026-11-29T15:18:20.489Z",
+            "updatedAt": "2026-11-29T15:18:20.492Z",
+            "version": 2,
+            "channelName": "Campus Website Banner",
+            "hasContact": true
+          }
+        }
+      }
+    },
+    {
+      "label": "run publish job",
+      "at": "2026-11-29T15:18:20.493Z",
+      "request": {
+        "method": "POST",
+        "path": "/api/admin/jobs/run",
+        "body": {},
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 200,
+        "correlationId": "req_8e25fe300f5949cc",
+        "body": {
+          "run": {
+            "id": "req_8e25fe300f5949cc",
+            "trigger": "manual",
+            "actor": "admin1",
+            "startedAt": "2026-11-29T15:18:20.493Z",
+            "finishedAt": "2026-11-29T15:18:20.498Z",
+            "durationMs": 5,
+            "outcome": "PARTIAL",
+            "counts": {
+              "slotsCreated": 0,
+              "recovered": 0,
+              "expired": 0,
+              "missed": 0,
+              "published": 0,
+              "duplicates": 0,
+              "retriedOk": 0,
+              "needsAction": 1,
+              "deferred": 0,
+              "attempts": 1
+            },
+            "breaker": "CLOSED"
+          }
+        }
+      }
+    },
+    {
+      "label": "final state",
+      "at": "2026-11-29T15:18:20.500Z",
+      "request": {
+        "method": "GET",
+        "path": "/api/announcements/ann_268e6f01ad9d7ada",
+        "body": null,
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 200,
+        "correlationId": "req_0182f58775ab71f2",
+        "body": {
+          "item": {
+            "id": "ann_268e6f01ad9d7ada",
+            "organizerId": "usr_a41c47229adf4411",
+            "organizerName": "Ana Dela Cruz (fictional)",
+            "organization": "Computer Society (fictional)",
+            "slotId": "web-banner-20261201-0800",
+            "channelId": "web-banner",
+            "startsAt": "2026-12-01T00:00:00.000Z",
+            "title": "Evidence: permanent failure",
+            "body": "Evidence-run announcement with fictional content for the lab.",
+            "audience": "STUDENTS",
+            "category": "EVENT",
+            "sensitive": false,
+            "status": "NEEDS_ACTION",
+            "review": {
+              "decision": "APPROVED",
+              "by": "approver1",
+              "byName": "OSA Reviewer (fictional)",
+              "at": "2026-11-29T15:18:20.492Z",
+              "note": "Evidence run"
+            },
+            "publish": {
+              "attempts": 1,
+              "runs": 1,
+              "lastError": "Gateway rejected the announcement (422 CONTENT_REJECTED).",
+              "publishedAt": null,
+              "gatewayRef": null,
+              "leaseUntil": null
+            },
+            "createdAt": "2026-11-29T15:18:20.489Z",
+            "updatedAt": "2026-11-29T15:18:20.497Z",
+            "version": 3,
+            "channelName": "Campus Website Banner",
+            "hasContact": true
+          }
+        }
+      }
+    },
+    {
+      "label": "gateway mode -> slow-success",
+      "at": "2026-11-29T15:18:20.501Z",
+      "request": {
+        "method": "PUT",
+        "path": "/api/admin/gateway/mode",
+        "body": {
+          "name": "slow-success",
+          "failCount": 2,
+          "delayMs": 1500
+        },
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 200,
+        "correlationId": "req_6a42cedfbb6a1f73",
+        "body": {
+          "mode": {
+            "name": "slow-success",
+            "failCount": 2,
+            "delayMs": 1500
+          }
+        }
+      }
+    },
+    {
+      "label": "submit \"Evidence: duplicate suppression\"",
+      "at": "2026-11-29T15:18:20.504Z",
+      "request": {
+        "method": "POST",
+        "path": "/api/announcements",
+        "body": {
+          "slotId": "email-bulletin-20261201-1000",
+          "title": "Evidence: duplicate suppression",
+          "body": "Evidence-run announcement with fictional content for the lab.",
+          "audience": "STUDENTS",
+          "category": "EVENT",
+          "contactEmail": "[REDACTED - fictional]"
+        },
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 201,
+        "correlationId": "req_28edacbbf0c43c7f",
+        "body": {
+          "item": {
+            "id": "ann_e0305e95c1118b82",
+            "organizerId": "usr_a41c47229adf4411",
+            "organizerName": "Ana Dela Cruz (fictional)",
+            "organization": "Computer Society (fictional)",
+            "slotId": "email-bulletin-20261201-1000",
+            "channelId": "email-bulletin",
+            "startsAt": "2026-12-01T02:00:00.000Z",
+            "title": "Evidence: duplicate suppression",
+            "body": "Evidence-run announcement with fictional content for the lab.",
+            "audience": "STUDENTS",
+            "category": "EVENT",
+            "sensitive": false,
+            "status": "PENDING_REVIEW",
+            "review": null,
+            "publish": {
+              "attempts": 0,
+              "runs": 0,
+              "lastError": null,
+              "publishedAt": null,
+              "gatewayRef": null,
+              "leaseUntil": null
+            },
+            "createdAt": "2026-11-29T15:18:20.505Z",
+            "updatedAt": "2026-11-29T15:18:20.505Z",
+            "version": 1,
+            "channelName": "Email Bulletin",
+            "hasContact": true
+          }
+        }
+      }
+    },
+    {
+      "label": "approve",
+      "at": "2026-11-29T15:18:20.506Z",
+      "request": {
+        "method": "POST",
+        "path": "/api/announcements/ann_e0305e95c1118b82/approve",
+        "body": {
+          "note": "Evidence run"
+        },
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 200,
+        "correlationId": "req_4903bc9d082f93a7",
+        "body": {
+          "item": {
+            "id": "ann_e0305e95c1118b82",
+            "organizerId": "usr_a41c47229adf4411",
+            "organizerName": "Ana Dela Cruz (fictional)",
+            "organization": "Computer Society (fictional)",
+            "slotId": "email-bulletin-20261201-1000",
+            "channelId": "email-bulletin",
+            "startsAt": "2026-12-01T02:00:00.000Z",
+            "title": "Evidence: duplicate suppression",
+            "body": "Evidence-run announcement with fictional content for the lab.",
+            "audience": "STUDENTS",
+            "category": "EVENT",
+            "sensitive": false,
+            "status": "APPROVED",
+            "review": {
+              "decision": "APPROVED",
+              "by": "approver1",
+              "byName": "OSA Reviewer (fictional)",
+              "at": "2026-11-29T15:18:20.507Z",
+              "note": "Evidence run"
+            },
+            "publish": {
+              "attempts": 0,
+              "runs": 0,
+              "lastError": null,
+              "publishedAt": null,
+              "gatewayRef": null,
+              "leaseUntil": null
+            },
+            "createdAt": "2026-11-29T15:18:20.505Z",
+            "updatedAt": "2026-11-29T15:18:20.507Z",
+            "version": 2,
+            "channelName": "Email Bulletin",
+            "hasContact": true
+          }
+        }
+      }
+    },
+    {
+      "label": "run publish job",
+      "at": "2026-11-29T15:18:20.508Z",
+      "request": {
+        "method": "POST",
+        "path": "/api/admin/jobs/run",
+        "body": {},
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 200,
+        "correlationId": "req_5ef346b5807c13c7",
+        "body": {
+          "run": {
+            "id": "req_5ef346b5807c13c7",
+            "trigger": "manual",
+            "actor": "admin1",
+            "startedAt": "2026-11-29T15:18:20.509Z",
+            "finishedAt": "2026-11-29T15:18:21.449Z",
+            "durationMs": 940,
+            "outcome": "OK",
+            "counts": {
+              "slotsCreated": 0,
+              "recovered": 0,
+              "expired": 0,
+              "missed": 0,
+              "published": 1,
+              "duplicates": 1,
+              "retriedOk": 1,
+              "needsAction": 0,
+              "deferred": 0,
+              "attempts": 2
+            },
+            "breaker": "CLOSED"
+          }
+        }
+      }
+    },
+    {
+      "label": "final state",
+      "at": "2026-11-29T15:18:21.451Z",
+      "request": {
+        "method": "GET",
+        "path": "/api/announcements/ann_e0305e95c1118b82",
+        "body": null,
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 200,
+        "correlationId": "req_dcb1e24ff528151e",
+        "body": {
+          "item": {
+            "id": "ann_e0305e95c1118b82",
+            "organizerId": "usr_a41c47229adf4411",
+            "organizerName": "Ana Dela Cruz (fictional)",
+            "organization": "Computer Society (fictional)",
+            "slotId": "email-bulletin-20261201-1000",
+            "channelId": "email-bulletin",
+            "startsAt": "2026-12-01T02:00:00.000Z",
+            "title": "Evidence: duplicate suppression",
+            "body": "Evidence-run announcement with fictional content for the lab.",
+            "audience": "STUDENTS",
+            "category": "EVENT",
+            "sensitive": false,
+            "status": "PUBLISHED",
+            "review": {
+              "decision": "APPROVED",
+              "by": "approver1",
+              "byName": "OSA Reviewer (fictional)",
+              "at": "2026-11-29T15:18:20.507Z",
+              "note": "Evidence run"
+            },
+            "publish": {
+              "attempts": 2,
+              "runs": 1,
+              "lastError": null,
+              "publishedAt": "2026-11-29T15:18:21.448Z",
+              "gatewayRef": "disp_0357384098fef2e4",
+              "leaseUntil": null
+            },
+            "createdAt": "2026-11-29T15:18:20.505Z",
+            "updatedAt": "2026-11-29T15:18:21.448Z",
+            "version": 2,
+            "channelName": "Email Bulletin",
+            "hasContact": true
+          }
+        }
+      }
+    },
+    {
+      "label": "gateway mode -> normal",
+      "at": "2026-11-29T15:18:21.452Z",
+      "request": {
+        "method": "PUT",
+        "path": "/api/admin/gateway/mode",
+        "body": {
+          "name": "normal"
+        },
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 200,
+        "correlationId": "req_32cc8da20b01cd37",
+        "body": {
+          "mode": {
+            "name": "normal",
+            "failCount": 2,
+            "delayMs": 5000
+          }
+        }
+      }
+    },
+    {
+      "label": "manual retry of permanent failure",
+      "at": "2026-11-29T15:18:21.454Z",
+      "request": {
+        "method": "POST",
+        "path": "/api/announcements/ann_268e6f01ad9d7ada/retry",
+        "body": {},
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 200,
+        "correlationId": "req_4e4caa0885c395b7",
+        "body": {
+          "item": {
+            "id": "ann_268e6f01ad9d7ada",
+            "organizerId": "usr_a41c47229adf4411",
+            "organizerName": "Ana Dela Cruz (fictional)",
+            "organization": "Computer Society (fictional)",
+            "slotId": "web-banner-20261201-0800",
+            "channelId": "web-banner",
+            "startsAt": "2026-12-01T00:00:00.000Z",
+            "title": "Evidence: permanent failure",
+            "body": "Evidence-run announcement with fictional content for the lab.",
+            "audience": "STUDENTS",
+            "category": "EVENT",
+            "sensitive": false,
+            "status": "APPROVED",
+            "review": {
+              "decision": "APPROVED",
+              "by": "approver1",
+              "byName": "OSA Reviewer (fictional)",
+              "at": "2026-11-29T15:18:20.492Z",
+              "note": "Evidence run"
+            },
+            "publish": {
+              "attempts": 1,
+              "runs": 1,
+              "lastError": null,
+              "publishedAt": null,
+              "gatewayRef": null,
+              "leaseUntil": null
+            },
+            "createdAt": "2026-11-29T15:18:20.489Z",
+            "updatedAt": "2026-11-29T15:18:21.455Z",
+            "version": 4,
+            "channelName": "Campus Website Banner",
+            "hasContact": true
+          }
+        }
+      }
+    },
+    {
+      "label": "run publish job after fix",
+      "at": "2026-11-29T15:18:21.456Z",
+      "request": {
+        "method": "POST",
+        "path": "/api/admin/jobs/run",
+        "body": {},
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 200,
+        "correlationId": "req_6410cf1e576e7363",
+        "body": {
+          "run": {
+            "id": "req_6410cf1e576e7363",
+            "trigger": "manual",
+            "actor": "admin1",
+            "startedAt": "2026-11-29T15:18:21.457Z",
+            "finishedAt": "2026-11-29T15:18:21.461Z",
+            "durationMs": 4,
+            "outcome": "OK",
+            "counts": {
+              "slotsCreated": 0,
+              "recovered": 0,
+              "expired": 0,
+              "missed": 0,
+              "published": 1,
+              "duplicates": 0,
+              "retriedOk": 0,
+              "needsAction": 0,
+              "deferred": 0,
+              "attempts": 1
+            },
+            "breaker": "CLOSED"
+          }
+        }
+      }
+    },
+    {
+      "label": "state after manual recovery",
+      "at": "2026-11-29T15:18:21.462Z",
+      "request": {
+        "method": "GET",
+        "path": "/api/announcements/ann_268e6f01ad9d7ada",
+        "body": null,
+        "auth": "Bearer [REDACTED]"
+      },
+      "response": {
+        "status": 200,
+        "correlationId": "req_96c27a02624dc843",
+        "body": {
+          "item": {
+            "id": "ann_268e6f01ad9d7ada",
+            "organizerId": "usr_a41c47229adf4411",
+            "organizerName": "Ana Dela Cruz (fictional)",
+            "organization": "Computer Society (fictional)",
+            "slotId": "web-banner-20261201-0800",
+            "channelId": "web-banner",
+            "startsAt": "2026-12-01T00:00:00.000Z",
+            "title": "Evidence: permanent failure",
+            "body": "Evidence-run announcement with fictional content for the lab.",
+            "audience": "STUDENTS",
+            "category": "EVENT",
+            "sensitive": false,
+            "status": "PUBLISHED",
+            "review": {
+              "decision": "APPROVED",
+              "by": "approver1",
+              "byName": "OSA Reviewer (fictional)",
+              "at": "2026-11-29T15:18:20.492Z",
+              "note": "Evidence run"
+            },
+            "publish": {
+              "attempts": 2,
+              "runs": 2,
+              "lastError": null,
+              "publishedAt": "2026-11-29T15:18:21.461Z",
+              "gatewayRef": "disp_8fe3e0e9cb5e2406",
+              "leaseUntil": null
+            },
+            "createdAt": "2026-11-29T15:18:20.489Z",
+            "updatedAt": "2026-11-29T15:18:21.461Z",
+            "version": 4,
+            "channelName": "Campus Website Banner",
+            "hasContact": true
+          }
+        }
+      }
+    }
+  ]
+}

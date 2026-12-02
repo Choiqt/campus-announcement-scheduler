@@ -1,0 +1,489 @@
+openapi: 3.1.1
+info:
+  title: Campus Announcement Scheduler API
+  version: 1.0.0
+  summary: Reserve broadcast slots, review announcements, and publish them to campus displays.
+  description: |
+    Bounded integration for PFEBSIT 002 (Weeks 13-18). Organizers reserve an AVAILABLE slot by
+    submitting an announcement (slot becomes RESERVED). An approver approves it (slot becomes
+    APPROVED) or rejects it (slot back to AVAILABLE). A scheduled job publishes approved items to the
+    Campus Display Gateway with retry, backoff, timeout, circuit breaker and idempotency.
+
+    All errors use the `Error` schema. Every response carries `X-Correlation-Id`.
+    Lab/demo data is fictional. This is a prototype, not a production service.
+servers:
+  - url: http://127.0.0.1:8080
+    description: Local lab environment
+tags:
+  - name: Operations
+  - name: Auth
+  - name: Slots
+  - name: Announcements
+  - name: Notifications
+  - name: Admin
+security:
+  - bearerAuth: []
+
+paths:
+  /health:
+    get:
+      tags: [Operations]
+      summary: Liveness check
+      security: []
+      responses:
+        '200': { description: Process is up, content: { application/json: { schema: { type: object, properties: { status: { const: ok }, version: { type: string }, uptimeSec: { type: integer } } } } } }
+  /ready:
+    get:
+      tags: [Operations]
+      summary: Readiness check (storage, gateway reachability, circuit breaker)
+      security: []
+      responses:
+        '200':
+          description: Ready or degraded (dependency failing but API usable)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { enum: [ready, degraded] }
+                  checks: { type: object, additionalProperties: { type: string } }
+        '503': { description: Not ready (storage unavailable) }
+
+  /api/auth/login:
+    post:
+      tags: [Auth]
+      summary: Sign in and receive a bearer token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username: { type: string, maxLength: 64 }
+                password: { type: string, maxLength: 128, format: password }
+      responses:
+        '200':
+          description: Signed in
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token: { type: string }
+                  expiresAt: { type: string, format: date-time }
+                  user: { $ref: '#/components/schemas/User' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '422': { $ref: '#/components/responses/Validation' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+  /api/auth/logout:
+    post:
+      tags: [Auth]
+      summary: Revoke the current token
+      responses:
+        '204': { description: Signed out }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+  /api/auth/me:
+    get:
+      tags: [Auth]
+      summary: Current user
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: object, properties: { user: { $ref: '#/components/schemas/User' }, expiresAt: { type: string, format: date-time } } } } } }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+
+  /api/channels:
+    get:
+      tags: [Slots]
+      summary: Broadcast channels
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Channel' } } } } } } }
+  /api/slots:
+    get:
+      tags: [Slots]
+      summary: Slots for one campus date
+      parameters:
+        - { name: date, in: query, schema: { type: string, format: date }, description: 'YYYY-MM-DD (campus time). Default today.' }
+        - { name: channelId, in: query, schema: { type: string } }
+        - { name: status, in: query, schema: { $ref: '#/components/schemas/SlotStatus' } }
+      responses:
+        '200':
+          description: OK. Organizers see titles only for their own reservations.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  date: { type: string, format: date }
+                  minLeadHours: { type: integer }
+                  items: { type: array, items: { $ref: '#/components/schemas/Slot' } }
+        '422': { $ref: '#/components/responses/Validation' }
+
+  /api/announcements:
+    get:
+      tags: [Announcements]
+      summary: List announcements (organizers - own only)
+      parameters:
+        - { name: status, in: query, schema: { $ref: '#/components/schemas/AnnouncementStatus' } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/Announcement' } } } } } } }
+    post:
+      tags: [Announcements]
+      summary: Submit an announcement for a slot (reserves the slot). ORGANIZER only.
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: false
+          schema: { type: string, minLength: 8, maxLength: 100 }
+          description: "Same key + same body replays the first response (header Idempotent-Replayed = true). Same key + different body returns 409."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/NewAnnouncement' }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { type: object, properties: { item: { $ref: '#/components/schemas/Announcement' } } } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { description: 'SLOT_UNAVAILABLE, PENDING_LIMIT_REACHED or IDEMPOTENCY_CONFLICT', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '413': { description: Body larger than MAX_BODY_BYTES }
+        '415': { description: Content-Type is not application/json }
+        '422': { $ref: '#/components/responses/Validation' }
+  /api/announcements/{id}:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      tags: [Announcements]
+      summary: One announcement (organizers get 404 for records that are not theirs)
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: object, properties: { item: { $ref: '#/components/schemas/Announcement' } } } } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /api/announcements/{id}/audit:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      tags: [Announcements]
+      summary: Audit trail for an announcement and its slot
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: object, properties: { items: { type: array, items: { $ref: '#/components/schemas/AuditEntry' } } } } } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /api/announcements/{id}/contact:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      tags: [Announcements]
+      summary: Decrypt contact details (APPROVER, ADMIN). Each access is audited.
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: object, properties: { contact: { type: object, properties: { email: { type: string }, phone: { type: [string, 'null'] } } } } } } } }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '500': { description: DATA_INTEGRITY_ERROR - ciphertext failed authentication; nothing is returned }
+  /api/announcements/{id}/approve:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    post:
+      tags: [Announcements]
+      summary: Approve (APPROVER). Slot becomes APPROVED. Sensitive items require a note of 10+ characters.
+      requestBody: { content: { application/json: { schema: { type: object, properties: { note: { type: string, maxLength: 300 } } } } } }
+      responses:
+        '200': { $ref: '#/components/responses/Item' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/InvalidState' }
+        '422': { $ref: '#/components/responses/Validation' }
+  /api/announcements/{id}/reject:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    post:
+      tags: [Announcements]
+      summary: Reject (APPROVER). Slot returns to AVAILABLE.
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [reason], properties: { reason: { type: string, minLength: 5, maxLength: 300 } } } } } }
+      responses:
+        '200': { $ref: '#/components/responses/Item' }
+        '409': { $ref: '#/components/responses/InvalidState' }
+        '422': { $ref: '#/components/responses/Validation' }
+  /api/announcements/{id}/cancel:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    post:
+      tags: [Announcements]
+      summary: Cancel (owner ORGANIZER or ADMIN). Slot returns to AVAILABLE.
+      responses:
+        '200': { $ref: '#/components/responses/Item' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/InvalidState' }
+  /api/announcements/{id}/retry:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    post:
+      tags: [Announcements]
+      summary: Manual recovery of a NEEDS_ACTION item (ADMIN). Returns it to APPROVED for the next job run.
+      responses:
+        '200': { $ref: '#/components/responses/Item' }
+        '409': { description: INVALID_STATE or SLOT_PASSED }
+
+  /api/notifications:
+    get:
+      tags: [Notifications]
+      summary: Notifications for the user and their role
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: object, properties: { unread: { type: integer }, items: { type: array, items: { $ref: '#/components/schemas/Notification' } } } } } } }
+  /api/notifications/read-all:
+    post:
+      tags: [Notifications]
+      summary: Mark all as read
+      responses:
+        '204': { description: Done }
+  /api/board:
+    get:
+      tags: [Notifications]
+      summary: Public board of published announcements (no auth, no personal data)
+      security: []
+      responses:
+        '200': { description: OK }
+
+  /api/admin/jobs/run:
+    post:
+      tags: [Admin]
+      summary: Run the publish job now (ADMIN). Single-flight.
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: object, properties: { run: { $ref: '#/components/schemas/JobRun' } } } } } }
+        '409': { description: JOB_ALREADY_RUNNING }
+  /api/admin/jobs:
+    get:
+      tags: [Admin]
+      summary: Recent job runs (ADMIN)
+      responses:
+        '200': { description: OK }
+  /api/admin/gateway:
+    get:
+      tags: [Admin]
+      summary: Gateway mode, stats and circuit breaker state (ADMIN)
+      responses:
+        '200': { description: OK }
+  /api/admin/gateway/mode:
+    put:
+      tags: [Admin]
+      summary: Lab failure injection (ADMIN, non-production only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name: { enum: [normal, transient, permanent, timeout, slow-success, down] }
+                failCount: { type: integer, minimum: 1, maximum: 10 }
+                delayMs: { type: integer, minimum: 100, maximum: 30000 }
+      responses:
+        '200': { description: Mode set }
+        '403': { description: Disabled in production }
+        '422': { $ref: '#/components/responses/Validation' }
+  /api/admin/metrics:
+    get:
+      tags: [Admin]
+      summary: Request counts, latency percentiles, job and breaker state (ADMIN)
+      responses:
+        '200': { description: OK }
+  /api/admin/summary:
+    get:
+      tags: [Admin]
+      summary: Daily summary (ADMIN, APPROVER)
+      parameters:
+        - { name: date, in: query, schema: { type: string, format: date } }
+      responses:
+        '200': { description: OK }
+  /api/admin/logs:
+    get:
+      tags: [Admin]
+      summary: Recent redacted structured logs (ADMIN)
+      parameters:
+        - { name: limit, in: query, schema: { type: integer, maximum: 300 } }
+      responses:
+        '200': { description: OK }
+  /api/admin/audit:
+    get:
+      tags: [Admin]
+      summary: Recent audit entries (ADMIN)
+      responses:
+        '200': { description: OK }
+  /api/admin/reset-demo:
+    post:
+      tags: [Admin]
+      summary: Restore fictional seed data (ADMIN, non-production only)
+      responses:
+        '200': { description: Reset }
+        '403': { description: Disabled in production }
+  /api/admin/lab/tamper/{id}:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    post:
+      tags: [Admin]
+      summary: Lab only - flip one bit of stored ciphertext to demonstrate tamper detection
+      responses:
+        '200': { description: Tampered }
+        '403': { description: Disabled in production }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: HMAC-SHA256 signed token from /api/auth/login (expires after TOKEN_TTL_MINUTES).
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, pattern: '^ann_[a-f0-9]{16}$' }
+  responses:
+    Item:
+      description: OK
+      content: { application/json: { schema: { type: object, properties: { item: { $ref: '#/components/schemas/Announcement' } } } } }
+    BadRequest:
+      description: Malformed JSON
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    Validation:
+      description: VALIDATION_FAILED with per-field messages
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    Unauthenticated:
+      description: Missing, invalid, expired or revoked token / wrong credentials
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    Forbidden:
+      description: Role not allowed
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    NotFound:
+      description: Not found (or not visible to this user)
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    InvalidState:
+      description: INVALID_STATE - transition not allowed from the current status
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    RateLimited:
+      description: RATE_LIMITED or LOGIN_LOCKED. See Retry-After header.
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, correlationId]
+          properties:
+            code: { type: string, examples: [VALIDATION_FAILED, SLOT_UNAVAILABLE] }
+            message: { type: string, description: Safe, user-facing text. Never contains stack traces. }
+            correlationId: { type: string }
+            fields: { type: object, additionalProperties: { type: string } }
+            retryAfterSec: { type: integer }
+    User:
+      type: object
+      properties:
+        id: { type: string }
+        username: { type: string }
+        displayName: { type: string }
+        role: { enum: [ORGANIZER, APPROVER, ADMIN] }
+        organization: { type: [string, 'null'] }
+    Channel:
+      type: object
+      properties:
+        id: { type: string, examples: [led-main-gate] }
+        name: { type: string }
+        description: { type: string }
+        maxChars: { type: integer }
+    SlotStatus:
+      enum: [AVAILABLE, RESERVED, APPROVED]
+    Slot:
+      type: object
+      properties:
+        id: { type: string, examples: [web-banner-20261201-1000] }
+        channelId: { type: string }
+        campusDate: { type: string, format: date }
+        startsAt: { type: string, format: date-time }
+        endsAt: { type: string, format: date-time }
+        status: { $ref: '#/components/schemas/SlotStatus' }
+        bookable: { type: boolean, description: AVAILABLE and at least MIN_LEAD_HOURS ahead }
+        mine: { type: boolean }
+        announcement:
+          type: [object, 'null']
+          properties: { id: { type: string }, title: { type: string }, status: { type: string }, organizerName: { type: string } }
+    AnnouncementStatus:
+      enum: [PENDING_REVIEW, APPROVED, PUBLISHING, PUBLISHED, REJECTED, CANCELLED, EXPIRED, NEEDS_ACTION]
+    NewAnnouncement:
+      type: object
+      required: [slotId, title, body, audience, category, contactEmail]
+      properties:
+        slotId: { type: string }
+        title: { type: string, minLength: 5, maxLength: 80, description: 'Plain text; < and > rejected' }
+        body: { type: string, minLength: 10, description: 'Up to the channel maxChars; plain text' }
+        audience: { enum: [ALL, STUDENTS, FACULTY, STAFF] }
+        category: { enum: [ACADEMIC, EVENT, ADVISORY, ORGANIZATION] }
+        contactEmail: { type: string, format: email, description: Stored encrypted (AES-256-GCM) }
+        contactPhone: { type: string, pattern: '^(\+639|09)\d{9}$', description: Optional; stored encrypted }
+    Announcement:
+      type: object
+      properties:
+        id: { type: string }
+        title: { type: string }
+        body: { type: string }
+        audience: { type: string }
+        category: { type: string }
+        status: { $ref: '#/components/schemas/AnnouncementStatus' }
+        sensitive: { type: boolean }
+        slotId: { type: string }
+        channelId: { type: string }
+        channelName: { type: string }
+        startsAt: { type: string, format: date-time }
+        organizerId: { type: string }
+        organizerName: { type: string }
+        organization: { type: [string, 'null'] }
+        hasContact: { type: boolean }
+        review:
+          type: [object, 'null']
+          properties: { decision: { type: string }, by: { type: string }, byName: { type: string }, at: { type: string, format: date-time }, note: { type: [string, 'null'] } }
+        publish:
+          type: object
+          properties:
+            attempts: { type: integer }
+            runs: { type: integer }
+            lastError: { type: [string, 'null'] }
+            publishedAt: { type: [string, 'null'], format: date-time }
+            gatewayRef: { type: [string, 'null'] }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+        version: { type: integer }
+    AuditEntry:
+      type: object
+      properties:
+        id: { type: string }
+        at: { type: string, format: date-time }
+        actor: { type: string }
+        action: { type: string }
+        entityId: { type: string }
+        details: { type: object }
+        correlationId: { type: [string, 'null'] }
+    Notification:
+      type: object
+      properties:
+        id: { type: string }
+        at: { type: string, format: date-time }
+        type: { type: string }
+        message: { type: string }
+        announcementId: { type: [string, 'null'] }
+        read: { type: boolean }
+    JobRun:
+      type: object
+      properties:
+        id: { type: string }
+        trigger: { enum: [schedule, manual] }
+        actor: { type: string }
+        startedAt: { type: string, format: date-time }
+        finishedAt: { type: string, format: date-time }
+        durationMs: { type: integer }
+        outcome: { enum: [OK, PARTIAL, ERROR] }
+        breaker: { enum: [CLOSED, OPEN, HALF_OPEN] }
+        counts:
+          type: object
+          properties:
+            slotsCreated: { type: integer }
+            recovered: { type: integer }
+            expired: { type: integer }
+            missed: { type: integer }
+            published: { type: integer }
+            duplicates: { type: integer }
+            retriedOk: { type: integer }
+            needsAction: { type: integer }
+            deferred: { type: integer }
+            attempts: { type: integer }

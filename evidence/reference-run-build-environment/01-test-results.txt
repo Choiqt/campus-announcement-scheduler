@@ -1,0 +1,300 @@
+Command: node --test
+Exit code: 0
+# tests 47
+# pass 47
+# fail 0
+# duration_ms 5619.473291
+
+TAP version 13
+# Subtest: TC-01 health and readiness endpoints respond
+ok 1 - TC-01 health and readiness endpoints respond
+  ---
+  duration_ms: 51.957283
+  type: 'test'
+  ...
+# Subtest: TC-02 login succeeds with valid credentials and returns a token, never the hash
+ok 2 - TC-02 login succeeds with valid credentials and returns a token, never the hash
+  ---
+  duration_ms: 49.633849
+  type: 'test'
+  ...
+# Subtest: TC-03 login with wrong password gives a generic 401
+ok 3 - TC-03 login with wrong password gives a generic 401
+  ---
+  duration_ms: 85.2196
+  type: 'test'
+  ...
+# Subtest: TC-04 account locks after repeated failures (429 LOGIN_LOCKED)
+ok 4 - TC-04 account locks after repeated failures (429 LOGIN_LOCKED)
+  ---
+  duration_ms: 207.794762
+  type: 'test'
+  ...
+# Subtest: TC-05 missing or tampered token is rejected with 401
+ok 5 - TC-05 missing or tampered token is rejected with 401
+  ---
+  duration_ms: 43.655578
+  type: 'test'
+  ...
+# Subtest: TC-06 logout revokes the token
+ok 6 - TC-06 logout revokes the token
+  ---
+  duration_ms: 42.187493
+  type: 'test'
+  ...
+# Subtest: TC-07 organizer submits an announcement: 201, slot becomes RESERVED, contact not exposed
+ok 7 - TC-07 organizer submits an announcement: 201, slot becomes RESERVED, contact not exposed
+  ---
+  duration_ms: 44.642329
+  type: 'test'
+  ...
+# Subtest: TC-08 invalid input returns 422 with per-field messages
+ok 8 - TC-08 invalid input returns 422 with per-field messages
+  ---
+  duration_ms: 48.756148
+  type: 'test'
+  ...
+# Subtest: TC-09 HTML / script content is rejected (boundary validation)
+ok 9 - TC-09 HTML / script content is rejected (boundary validation)
+  ---
+  duration_ms: 41.196217
+  type: 'test'
+  ...
+# Subtest: TC-10 double booking the same slot returns 409 SLOT_UNAVAILABLE
+ok 10 - TC-10 double booking the same slot returns 409 SLOT_UNAVAILABLE
+  ---
+  duration_ms: 81.449974
+  type: 'test'
+  ...
+# Subtest: TC-11 duplicate submission with the same Idempotency-Key is replayed, not duplicated
+ok 11 - TC-11 duplicate submission with the same Idempotency-Key is replayed, not duplicated
+  ---
+  duration_ms: 46.490031
+  type: 'test'
+  ...
+# Subtest: TC-12 slots inside the minimum lead time cannot be booked
+ok 12 - TC-12 slots inside the minimum lead time cannot be booked
+  ---
+  duration_ms: 44.313472
+  type: 'test'
+  ...
+# Subtest: TC-13 organizer cannot approve (403) and cannot see others’ records (404)
+ok 13 - TC-13 organizer cannot approve (403) and cannot see others’ records (404)
+  ---
+  duration_ms: 81.998673
+  type: 'test'
+  ...
+# Subtest: TC-14 unknown announcement id returns 404
+ok 14 - TC-14 unknown announcement id returns 404
+  ---
+  duration_ms: 41.10117
+  type: 'test'
+  ...
+# Subtest: TC-15 approver approves: announcement APPROVED, slot APPROVED, organizer notified
+ok 15 - TC-15 approver approves: announcement APPROVED, slot APPROVED, organizer notified
+  ---
+  duration_ms: 101.971713
+  type: 'test'
+  ...
+# Subtest: TC-16 sensitive announcement needs an approval note (human control)
+ok 16 - TC-16 sensitive announcement needs an approval note (human control)
+  ---
+  duration_ms: 83.089441
+  type: 'test'
+  ...
+# Subtest: TC-17 reject requires a reason and releases the slot back to AVAILABLE
+ok 17 - TC-17 reject requires a reason and releases the slot back to AVAILABLE
+  ---
+  duration_ms: 84.649563
+  type: 'test'
+  ...
+# Subtest: TC-18 organizer can cancel own pending item; slot released
+ok 18 - TC-18 organizer can cancel own pending item; slot released
+  ---
+  duration_ms: 44.511047
+  type: 'test'
+  ...
+# Subtest: TC-19 contact details: approver can decrypt (audited); organizer forbidden
+ok 19 - TC-19 contact details: approver can decrypt (audited); organizer forbidden
+  ---
+  duration_ms: 85.758155
+  type: 'test'
+  ...
+# Subtest: TC-20 tampered ciphertext is detected and fails safely (no data shown)
+ok 20 - TC-20 tampered ciphertext is detected and fails safely (no data shown)
+  ---
+  duration_ms: 142.631718
+  type: 'test'
+  ...
+# Subtest: TC-21 malformed JSON -> 400, wrong content type -> 415, oversize body -> 413
+ok 21 - TC-21 malformed JSON -> 400, wrong content type -> 415, oversize body -> 413
+  ---
+  duration_ms: 42.964025
+  type: 'test'
+  ...
+# Subtest: TC-22 security headers are present and errors contain no stack traces
+ok 22 - TC-22 security headers are present and errors contain no stack traces
+  ---
+  duration_ms: 1.367577
+  type: 'test'
+  ...
+# Subtest: TC-23 CORS allows localhost dev origins and refuses unknown origins
+ok 23 - TC-23 CORS allows localhost dev origins and refuses unknown origins
+  ---
+  duration_ms: 1.714733
+  type: 'test'
+  ...
+# Subtest: TC-24 login rate limiting returns 429 with Retry-After
+ok 24 - TC-24 login rate limiting returns 429 with Retry-After
+  ---
+  duration_ms: 278.076119
+  type: 'test'
+  ...
+# Subtest: TC-25 admin-only operations are forbidden to approvers; failure injection blocked in production
+ok 25 - TC-25 admin-only operations are forbidden to approvers; failure injection blocked in production
+  ---
+  duration_ms: 247.974943
+  type: 'test'
+  ...
+# Subtest: TC-26 pending limit per organizer is enforced (business rule)
+ok 26 - TC-26 pending limit per organizer is enforced (business rule)
+  ---
+  duration_ms: 190.829377
+  type: 'test'
+  ...
+# Subtest: TC-27 public board lists only published items and no personal data
+ok 27 - TC-27 public board lists only published items and no personal data
+  ---
+  duration_ms: 2.212009
+  type: 'test'
+  ...
+# Subtest: TC-30 normal run publishes an approved announcement in one attempt
+ok 28 - TC-30 normal run publishes an approved announcement in one attempt
+  ---
+  duration_ms: 195.879702
+  type: 'test'
+  ...
+# Subtest: TC-31 transient failure (2x 503) is recovered by bounded retry
+ok 29 - TC-31 transient failure (2x 503) is recovered by bounded retry
+  ---
+  duration_ms: 43.053097
+  type: 'test'
+  ...
+# Subtest: TC-32 permanent failure (422) is not retried and is routed to a human (NEEDS_ACTION)
+ok 30 - TC-32 permanent failure (422) is not retried and is routed to a human (NEEDS_ACTION)
+  ---
+  duration_ms: 26.601009
+  type: 'test'
+  ...
+# Subtest: TC-34 timeouts exhaust the retry budget (no endless retry) and route to a human
+ok 31 - TC-34 timeouts exhaust the retry budget (no endless retry) and route to a human
+  ---
+  duration_ms: 951.193033
+  type: 'test'
+  ...
+# Subtest: TC-35 slow success + retry is recognised as a duplicate (published exactly once)
+ok 32 - TC-35 slow success + retry is recognised as a duplicate (published exactly once)
+  ---
+  duration_ms: 331.126254
+  type: 'test'
+  ...
+# Subtest: TC-36 circuit breaker opens when the gateway is down and defers remaining work
+ok 33 - TC-36 circuit breaker opens when the gateway is down and defers remaining work
+  ---
+  duration_ms: 96.02329
+  type: 'test'
+  ...
+# Subtest: TC-37 unreviewed reservations expire before the slot and release it
+ok 34 - TC-37 unreviewed reservations expire before the slot and release it
+  ---
+  duration_ms: 15.605193
+  type: 'test'
+  ...
+# Subtest: TC-38 item stuck in PUBLISHING after a crash is recovered via its lease
+ok 35 - TC-38 item stuck in PUBLISHING after a crash is recovered via its lease
+  ---
+  duration_ms: 14.58686
+  type: 'test'
+  ...
+# Subtest: TC-39 overlapping job runs are refused (single-flight)
+ok 36 - TC-39 overlapping job runs are refused (single-flight)
+  ---
+  duration_ms: 330.222825
+  type: 'test'
+  ...
+# Subtest: TC-40 daily summary reports slot and status counts
+ok 37 - TC-40 daily summary reports slot and status counts
+  ---
+  duration_ms: 5.971225
+  type: 'test'
+  ...
+# Subtest: TC-41 logs carry correlation IDs and never contain secrets or contact data
+ok 38 - TC-41 logs carry correlation IDs and never contain secrets or contact data
+  ---
+  duration_ms: 2.141661
+  type: 'test'
+  ...
+# Subtest: TC-50 AES-256-GCM round trip; every ciphertext uses a fresh IV
+ok 39 - TC-50 AES-256-GCM round trip; every ciphertext uses a fresh IV
+  ---
+  duration_ms: 2.909352
+  type: 'test'
+  ...
+# Subtest: TC-51 altered ciphertext, wrong key, or swapped record (AAD) all fail
+ok 40 - TC-51 altered ciphertext, wrong key, or swapped record (AAD) all fail
+  ---
+  duration_ms: 0.503203
+  type: 'test'
+  ...
+# Subtest: TC-52 passwords are salted scrypt hashes and verify correctly
+ok 41 - TC-52 passwords are salted scrypt hashes and verify correctly
+  ---
+  duration_ms: 149.183758
+  type: 'test'
+  ...
+# Subtest: TC-53 session tokens: altered payload or expiry is rejected
+ok 42 - TC-53 session tokens: altered payload or expiry is rejected
+  ---
+  duration_ms: 0.870344
+  type: 'test'
+  ...
+# Subtest: TC-54 gateway accepts a correctly signed, minimized message
+ok 43 - TC-54 gateway accepts a correctly signed, minimized message
+  ---
+  duration_ms: 40.296725
+  type: 'test'
+  ...
+# Subtest: TC-55 gateway rejects a forged signature and an altered body
+ok 44 - TC-55 gateway rejects a forged signature and an altered body
+  ---
+  duration_ms: 6.576154
+  type: 'test'
+  ...
+# Subtest: TC-56 gateway rejects replayed and stale messages
+ok 45 - TC-56 gateway rejects replayed and stale messages
+  ---
+  duration_ms: 9.877464
+  type: 'test'
+  ...
+# Subtest: TC-57 gateway refuses payloads with extra personal data (minimization)
+ok 46 - TC-57 gateway refuses payloads with extra personal data (minimization)
+  ---
+  duration_ms: 2.325165
+  type: 'test'
+  ...
+# Subtest: TC-58 repository secret scan finds no committed secrets
+ok 47 - TC-58 repository secret scan finds no committed secrets
+  ---
+  duration_ms: 6.540911
+  type: 'test'
+  ...
+1..47
+# tests 47
+# suites 0
+# pass 47
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5619.473291
+

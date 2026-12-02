@@ -1,0 +1,62 @@
+{
+  "profile": "ordinary",
+  "users": 5,
+  "thinkMs": 2000,
+  "writeRatio": 0.05,
+  "seconds": 8,
+  "baseUrl": "http://127.0.0.1:39383",
+  "startedAt": "2026-11-29T15:18:21.597Z",
+  "node": "v22.23.5",
+  "requests": 66,
+  "throughputRps": 8.3,
+  "latencyMs": {
+    "p50": 3,
+    "p95": 10.4,
+    "p99": 53.3,
+    "max": 53.3
+  },
+  "statusCounts": {
+    "200": 64,
+    "201": 2
+  },
+  "networkErrors": 0,
+  "serverErrorRate": 0,
+  "byOperation": {
+    "POST /api/auth/login": {
+      "count": 2,
+      "p50": 53.3,
+      "p95": 53.3
+    },
+    "GET /api/slots": {
+      "count": 20,
+      "p50": 3.3,
+      "p95": 11.1
+    },
+    "GET /api/announcements": {
+      "count": 20,
+      "p50": 3.8,
+      "p95": 10.2
+    },
+    "GET /api/notifications": {
+      "count": 20,
+      "p50": 2.7,
+      "p95": 10.4
+    },
+    "POST /api/announcements": {
+      "count": 2,
+      "p50": 5.8,
+      "p95": 5.8
+    },
+    "POST /api/announcements/ann_b7e395264c48b801/cancel": {
+      "count": 1,
+      "p50": 2.5,
+      "p95": 2.5
+    },
+    "POST /api/announcements/ann_18c118ef26a8f007/cancel": {
+      "count": 1,
+      "p50": 3.4,
+      "p95": 3.4
+    }
+  },
+  "note": "409 responses are expected under peak load (users competing for the same slot)."
+}

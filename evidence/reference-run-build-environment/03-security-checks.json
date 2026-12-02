@@ -1,0 +1,77 @@
+{
+  "results": [
+    {
+      "id": "SEC-01",
+      "label": "no token",
+      "expected": 401,
+      "actual": 401,
+      "pass": true,
+      "code": "UNAUTHENTICATED"
+    },
+    {
+      "id": "SEC-02",
+      "label": "forged token",
+      "expected": 401,
+      "actual": 401,
+      "pass": true,
+      "code": "UNAUTHENTICATED"
+    },
+    {
+      "id": "SEC-03",
+      "label": "organizer calls admin job",
+      "expected": 403,
+      "actual": 403,
+      "pass": true,
+      "code": "FORBIDDEN"
+    },
+    {
+      "id": "SEC-04",
+      "label": "organizer reads contact",
+      "expected": 403,
+      "actual": 403,
+      "pass": true,
+      "code": "FORBIDDEN"
+    },
+    {
+      "id": "SEC-05",
+      "label": "unknown id",
+      "expected": 404,
+      "actual": 404,
+      "pass": true,
+      "code": "NOT_FOUND"
+    },
+    {
+      "id": "SEC-06",
+      "label": "invalid fields",
+      "expected": 422,
+      "actual": 422,
+      "pass": true,
+      "code": "VALIDATION_FAILED"
+    },
+    {
+      "id": "SEC-07",
+      "label": "double booking",
+      "expected": 409,
+      "actual": 409,
+      "pass": true,
+      "code": "SLOT_UNAVAILABLE"
+    },
+    {
+      "id": "SEC-08",
+      "label": "wrong password",
+      "expected": 401,
+      "actual": 401,
+      "pass": true,
+      "code": "INVALID_CREDENTIALS"
+    },
+    {
+      "id": "SEC-09",
+      "label": "tampered ciphertext detected (DATA_INTEGRITY_ERROR)",
+      "expected": 500,
+      "actual": 500,
+      "pass": true,
+      "code": "DATA_INTEGRITY_ERROR"
+    }
+  ],
+  "allPassed": true
+}

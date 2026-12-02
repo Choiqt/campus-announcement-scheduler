@@ -1,0 +1,134 @@
+[
+  {
+    "id": "req_9e576393dfb2267c",
+    "trigger": "manual",
+    "actor": "admin1",
+    "startedAt": "2026-11-29T15:18:19.804Z",
+    "finishedAt": "2026-11-29T15:18:19.821Z",
+    "durationMs": 17,
+    "outcome": "OK",
+    "counts": {
+      "slotsCreated": 0,
+      "recovered": 0,
+      "expired": 0,
+      "missed": 0,
+      "published": 2,
+      "duplicates": 0,
+      "retriedOk": 0,
+      "needsAction": 0,
+      "deferred": 0,
+      "attempts": 2
+    },
+    "breaker": "CLOSED"
+  },
+  {
+    "id": "req_796823ae8029cf58",
+    "trigger": "manual",
+    "actor": "admin1",
+    "startedAt": "2026-11-29T15:18:19.849Z",
+    "finishedAt": "2026-11-29T15:18:19.854Z",
+    "durationMs": 5,
+    "outcome": "OK",
+    "counts": {
+      "slotsCreated": 0,
+      "recovered": 0,
+      "expired": 0,
+      "missed": 0,
+      "published": 1,
+      "duplicates": 0,
+      "retriedOk": 0,
+      "needsAction": 0,
+      "deferred": 0,
+      "attempts": 1
+    },
+    "breaker": "CLOSED"
+  },
+  {
+    "id": "req_7c8f0837e6c60d9a",
+    "trigger": "manual",
+    "actor": "admin1",
+    "startedAt": "2026-11-29T15:18:19.868Z",
+    "finishedAt": "2026-11-29T15:18:20.482Z",
+    "durationMs": 614,
+    "outcome": "OK",
+    "counts": {
+      "slotsCreated": 0,
+      "recovered": 0,
+      "expired": 0,
+      "missed": 0,
+      "published": 1,
+      "duplicates": 0,
+      "retriedOk": 1,
+      "needsAction": 0,
+      "deferred": 0,
+      "attempts": 3
+    },
+    "breaker": "CLOSED"
+  },
+  {
+    "id": "req_8e25fe300f5949cc",
+    "trigger": "manual",
+    "actor": "admin1",
+    "startedAt": "2026-11-29T15:18:20.493Z",
+    "finishedAt": "2026-11-29T15:18:20.498Z",
+    "durationMs": 5,
+    "outcome": "PARTIAL",
+    "counts": {
+      "slotsCreated": 0,
+      "recovered": 0,
+      "expired": 0,
+      "missed": 0,
+      "published": 0,
+      "duplicates": 0,
+      "retriedOk": 0,
+      "needsAction": 1,
+      "deferred": 0,
+      "attempts": 1
+    },
+    "breaker": "CLOSED"
+  },
+  {
+    "id": "req_5ef346b5807c13c7",
+    "trigger": "manual",
+    "actor": "admin1",
+    "startedAt": "2026-11-29T15:18:20.509Z",
+    "finishedAt": "2026-11-29T15:18:21.449Z",
+    "durationMs": 940,
+    "outcome": "OK",
+    "counts": {
+      "slotsCreated": 0,
+      "recovered": 0,
+      "expired": 0,
+      "missed": 0,
+      "published": 1,
+      "duplicates": 1,
+      "retriedOk": 1,
+      "needsAction": 0,
+      "deferred": 0,
+      "attempts": 2
+    },
+    "breaker": "CLOSED"
+  },
+  {
+    "id": "req_6410cf1e576e7363",
+    "trigger": "manual",
+    "actor": "admin1",
+    "startedAt": "2026-11-29T15:18:21.457Z",
+    "finishedAt": "2026-11-29T15:18:21.461Z",
+    "durationMs": 4,
+    "outcome": "OK",
+    "counts": {
+      "slotsCreated": 0,
+      "recovered": 0,
+      "expired": 0,
+      "missed": 0,
+      "published": 1,
+      "duplicates": 0,
+      "retriedOk": 0,
+      "needsAction": 0,
+      "deferred": 0,
+      "attempts": 1
+    },
+    "breaker": "CLOSED"
+  }
+]

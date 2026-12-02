@@ -1,0 +1,12 @@
+{
+  "name": "Campus Announcement Scheduler",
+  "short_name": "Announcements",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#14478A",
+  "description": "Reserve, review and publish campus broadcast slots.",
+  "orientation": "any",
+  "prefer_related_applications": false,
+  "icons": []
+}
